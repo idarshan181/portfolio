@@ -1,3 +1,6 @@
+packages:
+  - .
+
 overrides:
   '@uploadthing/react': ^7.2.0
   css-select@<7: ^7.0.0
