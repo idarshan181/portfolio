@@ -13,14 +13,15 @@ export const name = 'Telemetry';
 
 const proof = [
   { value: 13_000_000, show: (n: number) => `${(n / 1e6).toFixed(n >= 13e6 ? 0 : 1)}M`, label: 'documents processed in 3 days', src: 'Document processing pipeline' },
-  { value: 2500, show: (n: number) => `${Math.round(n).toLocaleString()}+`, label: 'users served by platforms I built', src: 'Admin and operations platforms' },
-  { value: 50, show: (n: number) => `${Math.round(n)}+`, label: 'organizations onboarded', src: 'Multi-tenant SaaS' },
-  { value: 80, show: (n: number) => `${Math.round(n)}%`, label: 'more engagement after a content rebuild', src: 'Interactive content platform' },
+  { value: 30_000, show: (n: number) => `${Math.round(n).toLocaleString()}`, label: 'concurrent scans at peak', src: 'Same pipeline, live traffic' },
+  { value: 70, show: (n: number) => `${Math.round(n)}+`, label: 'organizations on platforms I built or lead', src: 'Multi-tenant SaaS, combined' },
+  { value: 30, show: (n: number) => `~${Math.round(n)}%`, label: 'cut in cloud cost, and again in CI build time', src: 'Infrastructure and build pipeline work' },
 ];
 
 const roles = [
-  { when: 'May 2025 – now', what: 'Full-stack developer', where: 'Focus FS', live: true },
+  { when: 'Sep 2026 – now', what: 'Head of Technology', where: 'Focus FS', live: true },
   { when: 'Jun 2025 – now', what: 'Research assistant, hand joint assessment', where: 'Western University', live: true },
+  { when: 'Certified', what: 'AWS Cloud Practitioner', where: 'Amazon Web Services', live: false },
 ];
 
 function useCount(target: number, ms: number, run: boolean) {
@@ -76,12 +77,18 @@ export default function VariantG() {
 
       <section className="relative mx-auto grid min-h-[calc(100vh-56px)] max-w-[1280px] items-center px-6 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:px-10">
         <div className="relative z-10 py-16">
-          <p className="font-mono text-xs text-[#7a8296]">Full-stack developer · St. John&apos;s, Canada</p>
-          <h1 className="mt-5 max-w-[14ch] text-5xl font-medium leading-[1.04] tracking-[-0.03em] md:text-[64px]">
-            I build systems that hold up at volume
+          <div className="flex items-center gap-4">
+            <Image src="/images/avatar_main.webp" alt="Darshan Patel" width={128} height={128} priority className="size-16 rounded-full bg-[#1a1e28] object-cover object-top ring-1 ring-white/10" />
+            <div>
+              <p className="text-[15px] font-medium">Darshan Patel</p>
+              <p className="mt-0.5 font-mono text-xs text-[#7a8296]">Head of Technology, Focus FS · St. John&apos;s</p>
+            </div>
+          </div>
+          <h1 className="mt-5 max-w-[15ch] text-5xl font-medium leading-[1.04] tracking-[-0.03em] md:text-[64px]">
+            I lead the platform and still build the hard parts
           </h1>
           <p className="mt-6 max-w-[38ch] text-lg leading-[1.6] text-[#a3a9b8]">
-            Pipelines, admin platforms and the interfaces on top. Right now at Focus FS and Western University.
+            Architecture, delivery and the team behind a multi-tenant platform for 20+ organizations. Before that, a pipeline that processed 13 million documents in 3 days.
           </p>
           <div className="mt-8 flex gap-3">
             <Link href="/projects" className="rounded-lg bg-[#ff4d1a] px-5 py-3 text-[15px] font-medium text-[#07080d] hover:bg-[#ff6a3d]">See the work</Link>
