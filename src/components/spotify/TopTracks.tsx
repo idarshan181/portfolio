@@ -112,6 +112,10 @@ export default function TopTracks() {
       setLoading(true);
       try {
         const data = await fetchTopTracks();
+        // fetchTopTracks returns null when the Spotify call fails
+        if (!data) {
+          throw new Error('No top tracks');
+        }
         setTracks(data as SpotifyTrack[]);
       } catch {
         setError('Failed to fetch top tracks');
