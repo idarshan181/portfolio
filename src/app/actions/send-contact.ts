@@ -68,8 +68,6 @@ export async function sendContact(values: ContactFormValues) {
     return { success: true, rateLimited: false };
   } catch (err) {
     console.error('[SendContactError]', err);
-    // A failed send should not use up the visitor's one attempt.
-    await ratelimit?.resetUsedTokens(identifier).catch(() => {});
     return {
       success: false,
       rateLimited: false,
