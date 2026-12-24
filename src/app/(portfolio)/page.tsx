@@ -14,6 +14,10 @@ import { getBaseUrl } from '@/utils/Helpers';
 import VariantA, { name as nameA } from './_prototype/VariantA';
 import VariantB, { name as nameB } from './_prototype/VariantB';
 import VariantC, { name as nameC } from './_prototype/VariantC';
+import VariantD, { name as nameD } from './_prototype/VariantD';
+import VariantE, { name as nameE } from './_prototype/VariantE';
+import VariantF, { name as nameF } from './_prototype/VariantF';
+import VariantG, { name as nameG } from './_prototype/VariantG';
 
 export async function generateMetadata() {
   const title = home.title;
@@ -58,7 +62,11 @@ export default async function Index({ searchParams }: { searchParams: Promise<{ 
       {variant === 'A' && <VariantA />}
       {variant === 'B' && <VariantB />}
       {variant === 'C' && <VariantC />}
-      <PrototypeSwitcher variants={[{ key: 'current', name: 'Current site' }, { key: 'A', name: nameA }, { key: 'B', name: nameB }, { key: 'C', name: nameC }]} />
+      {variant === 'D' && <VariantD />}
+      {variant === 'E' && <VariantE />}
+      {variant === 'F' && <VariantF />}
+      {variant === 'G' && <VariantG />}
+      <PrototypeSwitcher variants={[{ key: 'current', name: 'Current site' }, { key: 'A', name: nameA }, { key: 'B', name: nameB }, { key: 'C', name: nameC }, { key: 'D', name: nameD }, { key: 'E', name: nameE }, { key: 'F', name: nameF }, { key: 'G', name: nameG }]} />
       {/* Metadata (Dynamic SEO with Hero Content) */}
       <script
         type="application/ld+json"
