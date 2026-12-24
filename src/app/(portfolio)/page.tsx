@@ -5,10 +5,15 @@ import Link from 'next/link';
 
 import Hero from '@/components/landing/Hero';
 import { ProjectsGrid } from '@/components/Project/ProjectGrid';
+// PROTOTYPE: home redesign variants, switch with ?variant=A|B|C
+import { PrototypeSwitcher } from '@/components/prototype/PrototypeSwitcher';
 import { Button } from '@/components/ui/button';
 import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { about, baseURL, home, person } from '@/resources';
 import { getBaseUrl } from '@/utils/Helpers';
+import VariantA, { name as nameA } from './_prototype/VariantA';
+import VariantB, { name as nameB } from './_prototype/VariantB';
+import VariantC, { name as nameC } from './_prototype/VariantC';
 
 export async function generateMetadata() {
   const title = home.title;
@@ -46,9 +51,14 @@ export async function generateMetadata() {
   };
 }
 
-export default async function Index() {
+export default async function Index({ searchParams }: { searchParams: Promise<{ variant?: string }> }) {
+  const { variant } = await searchParams;
   return (
     <div className="flex w-full flex-col items-center ">
+      {variant === 'A' && <VariantA />}
+      {variant === 'B' && <VariantB />}
+      {variant === 'C' && <VariantC />}
+      <PrototypeSwitcher variants={[{ key: 'current', name: 'Current site' }, { key: 'A', name: nameA }, { key: 'B', name: nameB }, { key: 'C', name: nameC }]} />
       {/* Metadata (Dynamic SEO with Hero Content) */}
       <script
         type="application/ld+json"

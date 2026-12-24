@@ -9,7 +9,7 @@ export default async function MainLayout({
   return (
     <div className="flex flex-col min-h-screen w-full">
       <Navbar />
-      <div className="flex-grow py-5 mx-2 pt-20 md:mx-36 text-xl [&_p]:my-6">
+      <div className="flex-grow py-5 mx-2 pt-20 md:mx-36 text-xl [&_p:not(.proto_p)]:my-6">
         {children}
       </div>
       <Footer />
