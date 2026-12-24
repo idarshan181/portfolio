@@ -1,5 +1,6 @@
 'use client'; // Runs on client-side
 
+import type { SpotifyTrack } from '@/lib/spotify';
 import { Music, Pause, Play, Volume2 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import Image from 'next/image';
@@ -20,38 +21,32 @@ import { Card, CardContent } from '../ui/card';
 // };
 
 export default function NowPlaying() {
-  const [song, setSong] = useState<any>(null);
+  const [song, setSong] = useState<SpotifyTrack | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [nowPlaying, setNowPlaying] = useState<boolean>(false);
-
-  // useEffect(() => {
-  //   async function fetchSong() {
-  //     setLoading(true);
-  //     const data = await fetchNowPlaying();
-  //     setSong(data);
-  //     setLoading(false);
-  //   }
-
-  //   fetchSong();
-  // }, []);
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     async function fetchSong() {
-      setLoading(true);
-
-      const nowPlayingTrack = await fetchNowPlaying();
-      if (nowPlayingTrack) {
-        setSong(nowPlayingTrack);
-        setNowPlaying(true);
-      } else {
-        setNowPlaying(false);
-        const recentlyPlayed = await fetchRecentlyPlayed();
-        if (recentlyPlayed?.items?.length) {
-          setSong(recentlyPlayed.items[0].track);
+      try {
+        const nowPlayingTrack = await fetchNowPlaying();
+        if (nowPlayingTrack) {
+          setSong(nowPlayingTrack);
+          setNowPlaying(true);
+          return;
         }
-      }
 
-      setLoading(false);
+        const recentlyPlayed = await fetchRecentlyPlayed();
+        if (!recentlyPlayed) {
+          setFailed(true);
+        } else {
+          setSong(recentlyPlayed.items[0]?.track ?? null);
+        }
+      } catch {
+        setFailed(true);
+      } finally {
+        setLoading(false);
+      }
     }
 
     fetchSong();
@@ -81,9 +76,9 @@ export default function NowPlaying() {
             <Music className="h-8 w-8 text-primary" />
           </div>
           <div>
-            <h3 className="font-medium text-lg">Not Playing</h3>
+            <h3 className="font-medium text-lg">{failed ? 'Unavailable' : 'Not Playing'}</h3>
             <span className="text-muted-foreground">
-              Spotify is currently idle
+              {failed ? 'Could not reach Spotify right now' : 'Spotify is currently idle'}
             </span>
           </div>
         </CardContent>
@@ -103,13 +98,15 @@ export default function NowPlaying() {
             {/* Album Art */}
             <div className="relative items-center justify-center my-auto">
               <div className="h-32 w-32 rounded-md overflow-hidden ring-1 ring-border/50 shadow-lg">
-                <Image
-                  src={song?.album?.images[0]?.url}
-                  alt={song?.album?.name}
-                  width={128}
-                  height={128}
-                  className="h-full w-full object-cover"
-                />
+                {song.album.images[0] && (
+                  <Image
+                    src={song.album.images[0].url}
+                    alt={song.album.name}
+                    width={128}
+                    height={128}
+                    className="h-full w-full object-cover"
+                  />
+                )}
               </div>
             </div>
 
@@ -127,7 +124,7 @@ export default function NowPlaying() {
                     animate={{ x: '-100%' }}
                     transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
                   >
-                    {song.artists.map((artist: any) => artist.name).join(', ')}
+                    {song.artists.map(artist => artist.name).join(', ')}
                   </motion.div>
                 </p>
                 <p className="text-muted-foreground/70 text-xs">{song?.album?.name}</p>
@@ -139,12 +136,15 @@ export default function NowPlaying() {
                 {/* Spotify Button */}
                 <div className="flex items-center">
                   <Button
+                    asChild
                     variant="ghost"
                     size="sm"
                     className="h-6 mt-4 px-2 text-xs rounded-full bg-primary/10 hover:bg-green-600/20 text-green-600"
                   >
-                    <FaSpotify />
-                    Listen on Spotify
+                    <Link href={song.external_urls.spotify} target="_blank" rel="noopener noreferrer">
+                      <FaSpotify />
+                      Listen on Spotify
+                    </Link>
                   </Button>
                 </div>
               </div>
@@ -157,7 +157,7 @@ export default function NowPlaying() {
   }
 
   const albumImage = song.album.images[0]?.url;
-  const artistName = song.artists?.map((artist: any) => artist.name).join(', ');
+  const artistName = song.artists?.map(artist => artist.name).join(', ');
   const albumName = song.album.name;
   const songUrl = song.external_urls.spotify;
 
@@ -183,13 +183,15 @@ export default function NowPlaying() {
                   'group-hover:scale-105',
                 )}
               >
-                <Image
-                  src={albumImage}
-                  alt={albumName}
-                  width={128}
-                  height={128}
-                  className="h-full w-full object-cover"
-                />
+                {albumImage && (
+                  <Image
+                    src={albumImage}
+                    alt={albumName}
+                    width={128}
+                    height={128}
+                    className="h-full w-full object-cover"
+                  />
+                )}
               </motion.div>
               <div className="absolute -bottom-2 -right-2 bg-background rounded-full p-1 shadow-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                 {!song

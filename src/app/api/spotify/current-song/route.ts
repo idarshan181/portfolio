@@ -4,10 +4,8 @@ export async function GET() {
   const song: SpotifyTrack | null = await getCurrentSong();
 
   if (!song) {
-    return new Response(JSON.stringify({ message: 'No song is currently playing.' }), {
-      status: 204,
-      headers: { 'Content-Type': 'application/json' },
-    });
+    // 204 must not carry a body: the Response constructor throws.
+    return new Response(null, { status: 204 });
   }
 
   return new Response(JSON.stringify(song), {

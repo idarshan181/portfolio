@@ -79,7 +79,7 @@ const about = {
   },
   calendar: {
     display: true,
-    link: 'https://cal.com',
+    link: 'https://cal.com/idarshan18/30min',
   },
   intro: {
     display: true,

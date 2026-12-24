@@ -1,14 +1,13 @@
-/* eslint-disable unused-imports/no-unused-vars */
-
 'use client';
 
+import type { ContactFormValues } from '@/lib/contact-schema';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Loader2 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
-import * as z from 'zod';
 import { sendContact } from '@/app/actions/send-contact';
+import Cal from '@/components/general/Cal';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import {
@@ -28,16 +27,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
-
-const contactFormSchema = z.object({
-  name: z.string().min(2, 'Name must be at least 2 characters'),
-  email: z.string().email('Please enter a valid email address'),
-  message: z.string().min(10, 'Message must be at least 10 characters'),
-  reason: z.string().optional(),
-  ip: z.string().optional(),
-});
-
-type ContactFormValues = z.infer<typeof contactFormSchema>;
+import { contactFormSchema } from '@/lib/contact-schema';
 
 export default function ContactPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -49,18 +39,8 @@ export default function ContactPage() {
       email: '',
       message: '',
       reason: '',
-      ip: '',
     },
   });
-
-  useEffect(() => {
-    const fetchIp = async () => {
-      const res = await fetch('https://api.ipify.org?format=json');
-      const json = await res.json();
-      form.setValue('ip', json.ip);
-    };
-    fetchIp();
-  }, [form]);
 
   const onSubmit = async (data: ContactFormValues) => {
     setIsSubmitting(true);
@@ -85,7 +65,7 @@ export default function ContactPage() {
         description: 'Thanks for reaching out. I’ll get back to you soon.',
       });
       form.reset();
-    } catch (error) {
+    } catch {
       toast.error('Unexpected error occurred', {
         description: 'Please try again later.',
       });
@@ -143,7 +123,7 @@ export default function ContactPage() {
                       {' '}
                       <span className="text-muted-foreground">(optional)</span>
                     </FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <Select onValueChange={field.onChange} value={field.value}>
                       <FormControl>
                         <SelectTrigger>
                           <SelectValue placeholder="Select a reason" />
@@ -181,8 +161,6 @@ export default function ContactPage() {
                 )}
               />
 
-              <input type="hidden" {...form.register('ip')} />
-
               <Button type="submit" className="w-full" disabled={isSubmitting}>
                 {isSubmitting
                   ? (
@@ -197,6 +175,10 @@ export default function ContactPage() {
               </Button>
             </form>
           </Form>
+          <div className="mt-6 flex flex-col items-center gap-2 text-sm text-muted-foreground">
+            <span>Prefer to talk?</span>
+            <Cal className="w-full" />
+          </div>
         </CardContent>
       </Card>
     </div>

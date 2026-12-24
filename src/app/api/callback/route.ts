@@ -1,4 +1,3 @@
-/* eslint-disable unused-imports/no-unused-vars */
 import axios from 'axios';
 import { NextRequest, NextResponse } from 'next/server';
 import * as qs from 'qs';
@@ -38,6 +37,7 @@ export async function GET(req: NextRequest) {
 
     return NextResponse.json({ access_token, refresh_token }, { status: 200 });
   } catch (error: any) {
+    console.error('[Spotify] Authorization code exchange failed:', error.response?.data ?? error.message);
     return NextResponse.json({ error: 'Failed to get access token' }, { status: 500 });
   }
 }
