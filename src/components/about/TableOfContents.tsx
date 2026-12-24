@@ -59,7 +59,7 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({ structure, about }) =
 
   return (
 
-    <div className="fixed left-0 top-1/2 hidden -translate-y-1/2 space-y-4 pl-6 md:block">
+    <div className="fixed left-0 top-1/2 hidden -translate-y-1/2 space-y-4 pl-6 xl:block">
       {structure.filter(section => section.display).map(section => (
         <Card
           key={section.title}
@@ -79,7 +79,7 @@ const TableOfContents: React.FC<TableOfContentsProps> = ({ structure, about }) =
             </div>
             <span
               className={`text-sm ${
-                activeSection === section.title ? 'text-primary' : 'text-muted-foreground group-hover:text-primary'
+                activeSection === section.title ? 'text-primary-ink' : 'text-muted-foreground group-hover:text-primary-ink'
               }`}
             >
               {section.title}

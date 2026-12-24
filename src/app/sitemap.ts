@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { caseStudies } from '@/resources/profile';
 import { getBaseUrl } from '@/utils/Helpers';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -8,10 +9,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const routes = [
     '',
     '/about',
-    '/projects',
-    '/dashboard',
+    '/work',
+    ...caseStudies.map(study => `/work/${study.slug}`),
+    '/now',
     '/contact',
-    '/resume',
   ];
 
   return routes.map(route => ({

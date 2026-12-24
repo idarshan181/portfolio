@@ -15,7 +15,7 @@ export default function Cal({ className = '', style, ...props }: CalProps) {
       const cal = await getCalApi({ namespace: '30min' });
       cal('ui', {
         cssVarsPerTheme: {
-          light: { 'cal-brand': '#2563eb' },
+          light: { 'cal-brand': '#c7340a' },
           dark: { 'cal-brand': '#fafafa' },
         },
         hideEventTypeDetails: false,

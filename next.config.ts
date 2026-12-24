@@ -55,6 +55,13 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      { source: '/projects', destination: '/work', permanent: true },
+      { source: '/resume', destination: '/about#resume', permanent: true },
+      { source: '/dashboard', destination: '/now', permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

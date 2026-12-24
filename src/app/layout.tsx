@@ -1,4 +1,3 @@
-/* eslint-disable react-dom/no-dangerously-set-innerhtml */
 import type { Metadata } from 'next';
 
 import { Analytics } from '@vercel/analytics/react';
@@ -8,6 +7,7 @@ import { ThemeProvider } from 'next-themes';
 
 import { Geist, Geist_Mono } from 'next/font/google';
 import { Toaster } from '@/components/ui/sonner';
+import { profile } from '@/resources/profile';
 import './globals.css';
 
 const geistSans = Geist({
@@ -21,35 +21,19 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://idarshan18.com'),
+  metadataBase: new URL(profile.url),
   manifest: '/site.webmanifest',
   title: {
-    default: 'Darshan Patel | Full Stack Developer',
-    template: '%s | Darshan Patel',
+    default: `${profile.name}, ${profile.role}`,
+    template: `%s | ${profile.name}`,
   },
-  description: 'Full Stack Developer specializing in React, Next.js, and TypeScript. Building scalable web applications with modern technologies.',
-  keywords: ['Darshan Patel', 'Full Stack Developer', 'React Developer', 'Next.js', 'TypeScript', 'Darshan Patel MUN', 'Darshan Patel Memorial University', 'Darshan Patel Software Developer', 'Darshan Patel PlayPower Labs', 'Darshan Patel Full Stack Developer'],
-  authors: [{ name: 'Darshan Patel' }],
-  creator: 'Darshan Patel',
+  description: `${profile.role} at ${profile.company} in ${profile.city}, Canada.`,
+  authors: [{ name: profile.name }],
+  creator: profile.name,
   openGraph: {
     type: 'website',
-    locale: 'en_US',
-    url: 'https://idarshan18.com',
-    siteName: 'Darshan Patel - Portfolio',
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'Darshan Patel - Full Stack Developer',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Darshan Patel | Full Stack Developer',
-    description: 'Full Stack Developer specializing in React, Next.js, and TypeScript',
-    images: ['/og-image.png'],
+    locale: 'en_CA',
+    siteName: profile.name,
   },
   robots: {
     index: true,
@@ -92,33 +76,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <head>
-        <script
-          type="application/ld+json"
-          // biome-ignore lint/security/noDangerouslySetInnerHtml: <explanation>
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'Person',
-              'name': 'Darshan Patel',
-              'url': 'https://idarshan18.com',
-              'jobTitle': 'Full Stack Developer',
-              'sameAs': [
-                'https://github.com/idarshan181',
-                'https://linkedin.com/in/idarshan18',
-              ],
-            }),
-          }}
-        />
-      </head>
-
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
+          defaultTheme="dark"
           enableSystem
           disableTransitionOnChange
         >
