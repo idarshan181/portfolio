@@ -3,8 +3,8 @@ import TopTracks from '@/components/spotify/TopTracks';
 
 export async function generateMetadata() {
   return {
-    title: 'Hobbies - Darshan Patel',
-    description: 'Explore Darshan \'s hobbies, interests, and personal activities beyond coding.',
+    title: 'Dashboard - Darshan Patel',
+    description: 'What Darshan is listening to on Spotify, and his top tracks of the last few weeks.',
   };
 }
 

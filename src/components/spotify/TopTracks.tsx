@@ -1,10 +1,11 @@
 'use client';
 
+import type { SpotifyTrack } from '@/lib/spotify';
 import { ExternalLink, Music } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import Image from 'next/image';
-import Link from 'next/link';
 
+import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
 import { fetchTopTracks } from '@/app/actions/actions';
@@ -12,26 +13,6 @@ import { fetchTopTracks } from '@/app/actions/actions';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 import { cn } from '@/lib/utils';
-
-// Define Types for Spotify Data
-interface SpotifyArtist {
-  name: string;
-  external_urls: { spotify: string };
-}
-
-interface SpotifyAlbum {
-  name: string;
-  images: { url: string; height: number; width: number }[];
-  external_urls: { spotify: string };
-}
-
-interface SpotifyTrack {
-  id: string;
-  name: string;
-  album: SpotifyAlbum;
-  artists: SpotifyArtist[];
-  external_urls: { spotify: string };
-}
 
 // TrackItem component moved to the top level
 const TrackItem = ({
@@ -112,13 +93,13 @@ export default function TopTracks() {
       setLoading(true);
       try {
         const data = await fetchTopTracks();
-        // fetchTopTracks returns null when the Spotify call fails
-        if (!data) {
-          throw new Error('No top tracks');
+        if (data) {
+          setTracks(data);
+        } else {
+          setError('Spotify is unavailable right now.');
         }
-        setTracks(data as SpotifyTrack[]);
       } catch {
-        setError('Failed to fetch top tracks');
+        setError('Spotify is unavailable right now.');
       } finally {
         setLoading(false);
       }
@@ -160,10 +141,23 @@ export default function TopTracks() {
     return (
       <Card className="w-full bg-background/50 backdrop-blur-sm border border-border/50">
         <CardHeader>
-          <CardTitle className="text-xl font-semibold text-red-500">Error</CardTitle>
+          <CardTitle className="text-xl font-semibold">My Top Tracks</CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-center text-red-400">{error}</p>
+          <p className="text-center text-muted-foreground">{error}</p>
+        </CardContent>
+      </Card>
+    );
+  }
+
+  if (tracks.length === 0) {
+    return (
+      <Card className="w-full bg-background/50 backdrop-blur-sm border border-border/50">
+        <CardHeader>
+          <CardTitle className="text-xl font-semibold">My Top Tracks</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <p className="text-center text-muted-foreground">No top tracks for the last few weeks yet.</p>
         </CardContent>
       </Card>
     );
