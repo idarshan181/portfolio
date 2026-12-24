@@ -12,16 +12,15 @@ const PipelineScene = dynamic(() => import('./PipelineScene'), { ssr: false });
 export const name = 'Telemetry';
 
 const proof = [
-  { value: 13_000_000, show: (n: number) => `${(n / 1e6).toFixed(n >= 13e6 ? 0 : 1)}M`, label: 'assessments processed in 3 days', src: 'PDF pipeline · PlayPower Labs' },
-  { value: 2500, show: (n: number) => `${Math.round(n).toLocaleString()}+`, label: 'users on the admin portal', src: 'Admin platform · PlayPower Labs' },
-  { value: 50, show: (n: number) => `${Math.round(n)}+`, label: 'organizations onboarded', src: 'Admin platform · PlayPower Labs' },
-  { value: 80, show: (n: number) => `${Math.round(n)}%`, label: 'more textbook usage', src: 'Interactive PDFs · PlayPower Labs' },
+  { value: 13_000_000, show: (n: number) => `${(n / 1e6).toFixed(n >= 13e6 ? 0 : 1)}M`, label: 'documents processed in 3 days', src: 'Document processing pipeline' },
+  { value: 2500, show: (n: number) => `${Math.round(n).toLocaleString()}+`, label: 'users served by platforms I built', src: 'Admin and operations platforms' },
+  { value: 50, show: (n: number) => `${Math.round(n)}+`, label: 'organizations onboarded', src: 'Multi-tenant SaaS' },
+  { value: 80, show: (n: number) => `${Math.round(n)}%`, label: 'more engagement after a content rebuild', src: 'Interactive content platform' },
 ];
 
 const roles = [
   { when: 'May 2025 – now', what: 'Full-stack developer', where: 'Focus FS', live: true },
   { when: 'Jun 2025 – now', what: 'Research assistant, hand joint assessment', where: 'Western University', live: true },
-  { when: '2020 – 2023', what: 'Full-stack developer', where: 'PlayPower Labs', live: false },
 ];
 
 function useCount(target: number, ms: number, run: boolean) {
@@ -93,7 +92,7 @@ export default function VariantG() {
           <div className="absolute inset-0 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]"><PipelineScene still={still} /></div>
           <div className="pointer-events-none absolute bottom-6 right-0 text-right">
             <p className="font-mono text-3xl tabular-nums text-[#eef0f5]">{Math.round(sheets).toLocaleString()}</p>
-            <p className="mt-1 font-mono text-xs text-[#7a8296]">assessments through the gate · 3 days · PlayPower Labs</p>
+            <p className="mt-1 font-mono text-xs text-[#7a8296]">documents through the pipeline · 3 days</p>
           </div>
         </div>
       </section>
