@@ -1,5 +1,3 @@
-import type { ExternalLink, Github, Globe } from 'lucide-react';
-
 export type Project = {
   id: string;
   title: string;
@@ -9,12 +7,6 @@ export type Project = {
   github?: string;
   demo?: string;
   featured: boolean;
-};
-
-export type ProjectLink = {
-  url: string;
-  label: string;
-  icon: typeof Github | typeof Globe | typeof ExternalLink;
 };
 
 export const projects: Project[] = [

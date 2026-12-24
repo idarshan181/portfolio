@@ -1,11 +1,11 @@
 {
-  "name": "Darshan Patel | Full Stack Developer",
+  "name": "Darshan Patel, Head of Technology",
   "short_name": "Darshan Patel",
-  "description": "Full Stack Developer specializing in React, Next.js, and TypeScript. Building modern web applications with focus on performance and user experience.",
+  "description": "Darshan Patel is Head of Technology at Focus FS in St. John's, Canada.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#000000",
+  "background_color": "#07080d",
+  "theme_color": "#07080d",
   "orientation": "portrait-primary",
   "icons": [
     {
@@ -39,27 +39,31 @@
   ],
   "shortcuts": [
     {
+      "name": "Work",
+      "url": "/work",
+      "description": "Case studies and side projects"
+    },
+    {
       "name": "About",
       "url": "/about",
-      "description": "Learn more about Darshan Patel"
+      "description": "Leadership, career and skills"
     },
     {
-      "name": "Projects",
-      "url": "/projects",
-      "description": "View my projects"
-    },
-    {
-      "name": "Hobbies",
-      "url": "/hobbies",
-      "description": "Check out my interests and hobbies"
+      "name": "Now",
+      "url": "/now",
+      "description": "Current roles and music"
     },
     {
       "name": "Contact",
       "url": "/contact",
-      "description": "Get in touch with me"
+      "description": "Book a call or send a message"
     }
   ],
-  "categories": ["portfolio", "development", "technology"],
+  "categories": [
+    "portfolio",
+    "development",
+    "technology"
+  ],
   "lang": "en",
   "dir": "ltr",
   "prefer_related_applications": false

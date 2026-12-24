@@ -1,246 +1,151 @@
-/* eslint-disable react-dom/no-dangerously-set-innerhtml */
-
 import type { Metadata } from 'next';
-
+import Image from 'next/image';
 import Link from 'next/link';
-import { FaGlobeAmericas } from 'react-icons/fa';
-import Education from '@/components/about/Education';
 
-import TableOfContents from '@/components/about/TableOfContents';
-import TechnicalSkills from '@/components/about/TechnicalSkills';
-
-import WorkExperience from '@/components/about/WorkExperience';
-import Scroll from '@/components/Animation/Scroll';
-import Cal from '@/components/general/Cal';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import CareerTimeline from '@/components/about/CareerTimeline';
 import { Button } from '@/components/ui/button';
+import { shareImages } from '@/lib/share-image';
+import { cn } from '@/lib/utils';
+import { careerNote, community, leadership, skills, spokenLanguages, story } from '@/resources/about';
+import { certifications, education, profile, publications, research } from '@/resources/profile';
 
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
-import { about, baseURL, person, social } from '@/resources';
-import { getBaseUrl } from '@/utils/Helpers';
+const title = 'About';
+const description = `${profile.name} is ${profile.role} at ${profile.company} in ${profile.city}, Canada. Leadership approach, career, research, skills and education.`;
 
-export async function generateMetadata(): Promise<Metadata> {
-  const baseURL = getBaseUrl();
-  const title = `About ${person.name} - ${person.role}`;
-  const description = `Learn about ${person.name}'s journey as a ${person.role}. Darshan Patel is a Full Stack Developer with expertise in scalable systems, backend architecture, and modern frontend design. Currently working as a Research Assistant at Western University and a Full-Stack Developer at Focus FS.`;
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: '/about' },
+  openGraph: { title, description, type: 'profile', url: '/about', siteName: profile.name, images: shareImages },
+};
 
-  const ogImage = `${baseURL}/og?title=${encodeURIComponent(title)}`;
+// The career chart ends at the current month, so render it again every day.
+export const revalidate = 86400;
 
-  return {
-    title,
-    description,
-    openGraph: {
-      title,
-      description,
-      type: 'profile',
-      url: `${getBaseUrl()}/about`,
-      images: [
-        {
-          url: ogImage,
-          width: 1200,
-          height: 630,
-          alt: title,
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-      images: [ogImage],
-      creator: '@idarshan18',
-    },
-    alternates: {
-      canonical: `${getBaseUrl()}/about`,
-    },
-    authors: [
-      {
-        name: person.name,
-        url: getBaseUrl(),
-      },
-    ],
-    keywords: [
-      person.name,
-      person.role,
-      'About',
-      'Portfolio',
-      'Developer',
-      'Software Engineer',
-      'Research Assistant',
-      'Western University',
-      'Focus FS',
-      'Full-Stack Developer',
-      'London Ontario Developer',
-      'Darshan Patel Full-Stack Developer',
-      'Darshan Patel Research Assistant',
-      'Western University Research',
-      'Focus FS Developer',
-      ...about.technical.skills.map(skill => skill.category),
-    ],
-    robots: {
-      index: true,
-      follow: true,
-      nocache: true,
-      googleBot: {
-        'index': true,
-        'follow': true,
-        'max-video-preview': -1,
-        'max-image-preview': 'large',
-        'max-snippet': -1,
-      },
-    },
-  };
+const sectionClass = 'shell py-16 md:py-24';
+const splitClass = 'grid gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]';
+const headingClass = 'text-3xl font-medium tracking-[-0.02em]';
+const quietLinkClass = 'inline-flex h-11 items-center rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground';
+const bodyClass = 'text-[15px] leading-relaxed text-muted-foreground';
+
+type Entry = { title: string; place?: string; period?: string };
+
+const studies: Entry[] = [
+  ...education.map(({ degree, school, period }) => ({ title: degree, place: school, period })),
+  ...certifications.map(certification => ({ title: certification })),
+];
+
+function EntryList({ entries }: { entries: Entry[] }) {
+  return (
+    <ul className="mt-8 divide-y border-y">
+      {entries.map(({ title, place, period }) => (
+        <li key={title} className="flex items-baseline justify-between gap-4 py-4">
+          <div>
+            <h3 className="font-medium">{title}</h3>
+            {place && <p className="mt-1 text-sm text-muted-foreground">{place}</p>}
+          </div>
+          {period && <p className="shrink-0 text-sm tabular-nums text-faint">{period}</p>}
+        </li>
+      ))}
+    </ul>
+  );
 }
 
-export default function About() {
-  const structure = [
-    { title: about.intro.title, display: about.intro.display, items: [] },
-    { title: about.work.title, display: about.work.display, items: about.work.experiences.map(exp => exp.company) },
-    { title: about.studies.title, display: about.studies.display, items: about.studies.institutions.map(inst => inst.name) },
-    { title: about.technical.title, display: about.technical.display, items: about.technical.skills.map(skill => skill.category) },
-  ];
+export default function AboutPage() {
+  const [lead, ...rest] = story;
 
   return (
-    <div className="mx-auto max-w-4xl p-4">
-      <Scroll />
-      <script
-        type="application/ld+json"
-        suppressHydrationWarning
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'Person',
-            'name': person.name,
-            'jobTitle': person.role,
-            'description': about.intro.description,
-            'url': `https://${baseURL}/about`,
-            'image': `${baseURL}/images/${person.avatar}`,
-            'sameAs': social.filter(item => item.link && !item.link.startsWith('mailto:')).map(item => item.link),
-            'worksFor': [
-              { '@type': 'Organization', 'name': 'Western University', 'url': 'https://www.uwo.ca/' },
-              { '@type': 'Organization', 'name': 'Focus FS', 'url': 'https://www.focusfs.com/' },
-            ],
-            'knowsAbout': about.technical.skills.map(skill => skill.category),
-            'location': person.location,
-          }),
-        }}
-      />
-
-      {about.tableOfContent.display && <TableOfContents structure={structure} about={about} />}
-
-      {/* Two Column Layout */}
-      <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-3">
-        {/* Left Column - Avatar, Location, Languages */}
-
-        {about.avatar.display && (
-          <div className="flex h-fit flex-col items-center space-y-4 md:sticky md:top-24 md:col-span-1">
-            <Avatar className="size-48 border-2 border-gray-500">
-              <AvatarImage
-                src="images/avatar_main.webp"
-                alt={`${person.name} - Full-Stack Developer`}
-                className="size-48 rounded-full zoom-in-90"
-              />
-              <AvatarFallback className="size-48 text-2xl zoom-in-90">
-                {`${person.firstName[0]}${person.lastName[0]}`}
-              </AvatarFallback>
-            </Avatar>
-
-            {/* Location */}
-            <div className="flex items-center space-x-2">
-              <FaGlobeAmericas className="dark:text-green-500" />
-              <span className="text-base text-gray-700 dark:text-gray-300">{person.location}</span>
-            </div>
-
-            {/* Languages */}
-            {person.languages.length > 0 && (
-              <div className="flex flex-wrap gap-2">
-                {person.languages.map(language => (
-                  <span
-                    key={language}
-                    className="rounded bg-gray-200 px-2 py-1 text-sm text-gray-900 dark:bg-gray-700 dark:text-gray-200"
-                  >
-                    {language}
-                  </span>
-                ))}
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* Right Column - Name, Role, Social Links, Bio */}
-        <div className="flex flex-col md:col-span-2 md:text-left">
-          {about.calendar.display && (
-            <Cal className="mx-auto w-fit rounded-full border-primary text-lg md:mx-0 md:w-auto md:max-w-fit" />
-          )}
-          <section id={about.intro.title} className="mt-5">
-            <h1 className="text-center text-4xl font-bold leading-none md:text-start md:text-7xl">{person.name}</h1>
-            <h2 className="mt-4 text-center text-2xl font-medium leading-none text-foreground/80 md:text-start md:text-4xl">{person.role}</h2>
-
-            {/* Social Links */}
-            {social.length > 0 && (
-              <div className="mt-4 flex flex-wrap justify-center gap-2 md:justify-start">
-                {social.map(item => (
-                  item.link && (
-                    <TooltipProvider key={item.name}>
-                      <Tooltip>
-                        <TooltipTrigger asChild>
-                          <Button variant="outline" size="sm" asChild>
-                            <Link href={item.link} className="flex items-center font-medium">
-                              {item.icon}
-                              <span className="hidden font-bold md:inline">{item.name}</span>
-                            </Link>
-                          </Button>
-                        </TooltipTrigger>
-                        <TooltipContent className="text-foreground" side="bottom" align="center">
-                          {item.link}
-                        </TooltipContent>
-                      </Tooltip>
-                    </TooltipProvider>
-                  )
-                ))}
-              </div>
-            )}
-
-            {/* Bio */}
-            {about.intro.display && (
-              <p className="my-6 text-lg  font-medium text-foreground">{about.intro.description}</p>
-            )}
-          </section>
-
-          {about.work.display && (
-            <section id={about.work.title} className="mt-10">
-              <h2 className="mb-4 text-4xl font-bold">{about.work.title}</h2>
-              <div className="space-y-6">
-                {about.work.experiences.map((experience, index) => (
-                  <WorkExperience key={`${experience.company}-${experience.role}`} experience={experience} isLast={index === about.work.experiences.length - 1} />
-                ))}
-              </div>
-            </section>
-          )}
-
-          {about.studies.display && (
-            <section id={about.studies.title} className="mt-10">
-              <h2 className="mb-4 text-4xl font-bold">{about.studies.title}</h2>
-              <div className="space-y-6">
-                {about.studies.institutions.map(institute => (
-                  <Education key={`${institute.name}`} institution={institute} />
-                ))}
-              </div>
-            </section>
-          )}
-
-          {about.technical.display && (
-            <section id={about.technical.title} className="mt-10">
-              <h2 className="mb-4 text-4xl font-bold">{about.technical.title}</h2>
-              <div className="space-y-6">
-                {about.technical.skills.map(skill => (
-                  <TechnicalSkills key={`${skill.category}`} skill={skill} />
-                ))}
-              </div>
-            </section>
-          )}
+    <>
+      <section className="shell grid gap-8 pb-16 pt-12 md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] md:grid-rows-[auto_1fr] md:pb-24 md:pt-20">
+        <h1 className="max-w-[16ch] text-balance text-[40px] font-medium leading-[1.05] tracking-[-0.02em] lg:text-[64px] lg:tracking-[-0.03em]">
+          I joined as a developer and now lead technology
+        </h1>
+        <div className="flex items-end justify-center overflow-hidden rounded-2xl bg-raised md:row-span-2 md:self-start">
+          <Image
+            src={profile.photo}
+            alt={`Portrait of ${profile.name}`}
+            width={580}
+            height={580}
+            sizes="(min-width: 768px) 40vw, 100vw"
+            priority
+            className="aspect-[6/5] w-full object-cover object-bottom md:aspect-square"
+          />
         </div>
+        <div className="max-w-[56ch] space-y-4">
+          <p className="text-lg leading-relaxed text-foreground">{lead}</p>
+          {rest.map(paragraph => <p key={paragraph} className={bodyClass}>{paragraph}</p>)}
+          <p className="text-sm text-faint">{spokenLanguages}</p>
+        </div>
+      </section>
+
+      <section className={sectionClass}>
+        <h2 id="leadership" className={headingClass}>How I lead</h2>
+        <ul className="mt-8 grid gap-x-8 gap-y-10 md:grid-cols-2">
+          {leadership.map(item => (
+            <li key={item.title} className="border-t pt-6">
+              <h3 className="text-xl font-medium">{item.title}</h3>
+              <p className={cn(bodyClass, 'mt-3 max-w-[52ch]')}>{item.body}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className={sectionClass}>
+        <h2 className={headingClass}>Career</h2>
+        <p className={cn(bodyClass, 'mb-8 mt-3')}>{careerNote}</p>
+        <CareerTimeline />
+      </section>
+
+      <section className={cn(sectionClass, splitClass)}>
+        <h2 className={cn(headingClass, 'text-balance')}>Research and publication</h2>
+        <div className="divide-y border-y">
+          <div className="pb-3 pt-6">
+            <h3 className="text-xl font-medium">Hand joint assessment platform</h3>
+            <p className={cn(bodyClass, 'mt-3 max-w-[56ch]')}>
+              {`At ${research.org} I work on a research platform that assesses hand joints. It uses data analytics and machine learning, and the work includes validating its clinical performance.`}
+            </p>
+            <Link href="/work/applied-ai" className={cn(quietLinkClass, 'mt-1')}>Read the case study</Link>
+          </div>
+          {publications.map(publication => (
+            <div key={publication} className="py-6">
+              <h3 className="text-balance text-xl font-medium">{publication}</h3>
+              <p className="mt-3 text-sm text-faint">Published paper</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className={cn(sectionClass, splitClass)}>
+        <h2 className={headingClass}>Skills</h2>
+        <dl className="divide-y border-y">
+          {skills.map(({ group, items }) => (
+            <div key={group} className="grid gap-1 py-4 lg:grid-cols-[2fr_5fr] lg:gap-8">
+              <dt className="font-medium">{group}</dt>
+              <dd className={bodyClass}>{items}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <div className={cn(sectionClass, 'grid gap-x-8 gap-y-16 md:grid-cols-2')}>
+        <section>
+          <h2 className={headingClass}>Education and certification</h2>
+          <EntryList entries={studies} />
+        </section>
+        <section>
+          <h2 className={headingClass}>Community</h2>
+          <EntryList entries={community} />
+        </section>
       </div>
-    </div>
+
+      <section className="shell pb-24 pt-16 md:pb-32 md:pt-24">
+        <h2 id="resume" className="text-4xl font-medium leading-tight tracking-[-0.02em] md:text-5xl">Resume</h2>
+        <p className="mt-4 max-w-[52ch] text-lg leading-relaxed text-muted-foreground">Ask me for a current copy. The career section on this page is up to date.</p>
+        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <Button asChild size="lg"><Link href="/contact">Book a call</Link></Button>
+          <a href={`mailto:${profile.email}`} className={cn(quietLinkClass, 'text-[15px]')}>{profile.email}</a>
+        </div>
+      </section>
+    </>
   );
 }

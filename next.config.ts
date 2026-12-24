@@ -1,17 +1,6 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  webpack: (config) => {
-    config.resolve.alias.canvas = false;
-    return config;
-  },
-  experimental: {
-    turbo: {
-      resolveAlias: {
-        canvas: './src/app/empty-module.ts',
-      },
-    },
-  },
   images: {
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [
@@ -42,10 +31,6 @@ const nextConfig: NextConfig = {
       {
         protocol: 'https',
         hostname: 'i.scdn.co',
-      },
-      {
-        protocol: 'https',
-        hostname: 'api.microlink.io',
       },
     ],
     localPatterns: [

@@ -6,7 +6,6 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 import { ThemeProvider } from 'next-themes';
 
 import { Geist, Geist_Mono } from 'next/font/google';
-import { Toaster } from '@/components/ui/sonner';
 import { profile } from '@/resources/profile';
 import './globals.css';
 
@@ -35,6 +34,8 @@ export const metadata: Metadata = {
     locale: 'en_CA',
     siteName: profile.name,
   },
+  // Titles and images are filled in from each page's openGraph.
+  twitter: { card: 'summary_large_image' },
   robots: {
     index: true,
     follow: true,
@@ -86,7 +87,6 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <Toaster richColors closeButton />
           {children}
           <Analytics />
           <SpeedInsights />

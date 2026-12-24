@@ -8,20 +8,19 @@ import CountUp from '@/components/home/CountUp';
 import HeroScene from '@/components/home/HeroScene';
 import NowPlaying from '@/components/spotify/NowPlaying';
 import { Button } from '@/components/ui/button';
+import { shareImages } from '@/lib/share-image';
 import { cn } from '@/lib/utils';
 import { caseStudies, education, links, principles, profile, proof, roles } from '@/resources/profile';
 
 export async function generateMetadata(): Promise<Metadata> {
   const title = `${profile.name}, ${profile.role}`;
   const description = `${profile.name} is ${profile.role} at ${profile.company} in ${profile.city}, Canada. Leads architecture, delivery and engineers, and still writes code.`;
-  const images = [{ url: '/android-chrome-512x512.png', width: 512, height: 512, alt: profile.name }];
 
   return {
     title: { absolute: title },
     description,
     alternates: { canonical: '/' },
-    openGraph: { title, description, type: 'website', url: '/', siteName: profile.name, images },
-    twitter: { card: 'summary', title, description, images },
+    openGraph: { title, description, type: 'website', url: '/', siteName: profile.name, images: shareImages },
     verification: {
       google: '2pu3aZP-s75gbnIcPzPHg69yQhWTlzppNcrGEcehsSg',
     },
@@ -49,7 +48,7 @@ const personJsonLd = {
 
 const sectionClass = 'shell py-16 md:py-24';
 const headingClass = 'text-3xl font-medium tracking-[-0.02em]';
-const quietLinkClass = 'rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground';
+const quietLinkClass = 'inline-flex min-h-11 items-center rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground';
 
 export default function HomePage() {
   return (
@@ -104,7 +103,7 @@ export default function HomePage() {
       <section className={cn(sectionClass, 'grid gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-8')}>
         <div>
           <h2 className={headingClass}>How I lead</h2>
-          <Link href="/about#leadership" className={cn(quietLinkClass, 'mt-4 inline-block')}>More on how I lead</Link>
+          <Link href="/about#leadership" className={cn(quietLinkClass, 'mt-2')}>More on how I lead</Link>
         </div>
         <ul className="divide-y border-y">
           {principles.map(principle => (
@@ -117,7 +116,7 @@ export default function HomePage() {
       </section>
 
       <section className={sectionClass}>
-        <div className="flex items-baseline justify-between gap-4">
+        <div className="flex items-center justify-between gap-4">
           <h2 className={headingClass}>Case studies</h2>
           <Link href="/work" className={quietLinkClass}>All work</Link>
         </div>
@@ -146,7 +145,7 @@ export default function HomePage() {
       </section>
 
       <section className={sectionClass}>
-        <div className="flex items-baseline justify-between gap-4">
+        <div className="flex items-center justify-between gap-4">
           <h2 className={headingClass}>Now</h2>
           <Link href="/now" className={quietLinkClass}>More on now</Link>
         </div>

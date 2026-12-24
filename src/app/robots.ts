@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 
-import { baseURL } from '@/resources';
+import { profile } from '@/resources/profile';
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -24,6 +24,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: '/',
       },
     ],
-    sitemap: `${baseURL}/sitemap.xml`,
+    sitemap: `${profile.url}/sitemap.xml`,
   };
 }

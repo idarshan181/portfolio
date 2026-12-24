@@ -1,186 +1,65 @@
-'use client';
+import type { Metadata } from 'next';
 
-import type { ContactFormValues } from '@/lib/contact-schema';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { Loader2 } from 'lucide-react';
-import { useState } from 'react';
-import { useForm } from 'react-hook-form';
-import { toast } from 'sonner';
-import { sendContact } from '@/app/actions/send-contact';
+import ContactForm from '@/components/contact/ContactForm';
 import Cal from '@/components/general/Cal';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from '@/components/ui/form';
-import { Input } from '@/components/ui/input';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
-import { Textarea } from '@/components/ui/textarea';
-import { contactFormSchema } from '@/lib/contact-schema';
+import { shareImages } from '@/lib/share-image';
+import { profile } from '@/resources/profile';
+
+const title = 'Contact';
+const description = `Book a 30 minute call with ${profile.name}, ${profile.role} at ${profile.company}, or send a message.`;
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical: '/contact' },
+  openGraph: {
+    title,
+    description,
+    type: 'website',
+    url: '/contact',
+    siteName: profile.name,
+    images: shareImages,
+  },
+};
+
+const headingClass = 'text-3xl font-medium tracking-[-0.02em]';
+const introClass = 'mt-3 text-[15px] leading-relaxed text-muted-foreground';
+const linkClass = 'rounded-sm text-foreground underline decoration-input underline-offset-4 transition-colors hover:decoration-foreground';
 
 export default function ContactPage() {
-  const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const form = useForm<ContactFormValues>({
-    resolver: zodResolver(contactFormSchema),
-    defaultValues: {
-      name: '',
-      email: '',
-      message: '',
-      reason: '',
-    },
-  });
-
-  const onSubmit = async (data: ContactFormValues) => {
-    setIsSubmitting(true);
-    try {
-      const result = await sendContact(data);
-
-      if (result?.rateLimited) {
-        toast.error('Too many requests', {
-          description: result.message ?? 'Please wait 10 minutes before trying again.',
-        });
-        return;
-      }
-
-      if (!result?.success) {
-        toast.error('Something went wrong', {
-          description: result.message ?? 'Please try again later.',
-        });
-        return;
-      }
-
-      toast('Message sent successfully!', {
-        description: 'Thanks for reaching out. I’ll get back to you soon.',
-      });
-      form.reset();
-    } catch {
-      toast.error('Unexpected error occurred', {
-        description: 'Please try again later.',
-      });
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background">
-      <Card className="w-full max-w-md">
-        <CardHeader>
-          <CardTitle>Contact Me</CardTitle>
-          <CardDescription>Have a question? I'd love to hear from you.</CardDescription>
-        </CardHeader>
+    <div className="shell pb-24 pt-12 md:pb-32 md:pt-24">
+      <h1 className="max-w-[18ch] text-balance text-4xl font-medium leading-tight tracking-[-0.02em] md:text-5xl">
+        Book a call or send a message
+      </h1>
+      <p className="mt-4 max-w-[52ch] text-lg leading-relaxed text-muted-foreground">
+        {`Tell me what you are building or who you are hiring. I am in ${profile.city}, 90 minutes ahead of Toronto and New York.`}
+      </p>
+      <a href="#message" className={`mt-2 inline-flex h-11 items-center text-[15px] ${linkClass}`}>Go to the message form</a>
 
-        <CardContent>
-          <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-              <FormField
-                control={form.control}
-                name="name"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Name</FormLabel>
-                    <FormControl>
-                      <Input placeholder="Your name" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+      <section aria-labelledby="call-heading" className="mt-10 md:mt-12">
+        <h2 id="call-heading" className={headingClass}>Book a call</h2>
+        <p className={introClass}>
+          Pick a time for a 30 minute call, or
+          {' '}
+          <a href="https://cal.com/idarshan18/30min" target="_blank" rel="noopener noreferrer" className={linkClass}>open the calendar on cal.com</a>
+          .
+        </p>
+        <Cal className="mt-8" />
+      </section>
 
-              <FormField
-                control={form.control}
-                name="email"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Email</FormLabel>
-                    <FormControl>
-                      <Input placeholder="your@email.com" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <FormField
-                control={form.control}
-                name="reason"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>
-                      Reason for reaching out
-                      {' '}
-                      <span className="text-muted-foreground">(optional)</span>
-                    </FormLabel>
-                    <Select onValueChange={field.onChange} value={field.value}>
-                      <FormControl>
-                        <SelectTrigger>
-                          <SelectValue placeholder="Select a reason" />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        <SelectItem value="job">Job opportunity</SelectItem>
-                        <SelectItem value="side-project">Side project idea</SelectItem>
-                        <SelectItem value="consulting">Consulting or freelance</SelectItem>
-                        <SelectItem value="mentorship">Mentorship</SelectItem>
-                        <SelectItem value="hi">Just saying hi 👋</SelectItem>
-                        <SelectItem value="other">Other</SelectItem>
-                      </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <FormField
-                control={form.control}
-                name="message"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Message</FormLabel>
-                    <FormControl>
-                      <Textarea
-                        placeholder="Your message..."
-                        className="min-h-[120px]"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <Button type="submit" className="w-full" disabled={isSubmitting}>
-                {isSubmitting
-                  ? (
-                      <>
-                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                        Sending...
-                      </>
-                    )
-                  : (
-                      'Send Message'
-                    )}
-              </Button>
-            </form>
-          </Form>
-          <div className="mt-6 flex flex-col items-center gap-2 text-sm text-muted-foreground">
-            <span>Prefer to talk?</span>
-            <Cal className="w-full" />
-          </div>
-        </CardContent>
-      </Card>
+      <section id="message" aria-labelledby="message-heading" className="mt-16 grid gap-8 md:mt-24 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+        <div>
+          <h2 id="message-heading" className={headingClass}>Send a message</h2>
+          <p className={introClass}>
+            It goes to my inbox. You can also email
+            {' '}
+            <a href={`mailto:${profile.email}`} className={linkClass}>{profile.email}</a>
+            .
+          </p>
+        </div>
+        <ContactForm />
+      </section>
     </div>
   );
 }

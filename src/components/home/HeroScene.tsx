@@ -49,7 +49,7 @@ export default function HeroScene() {
           variant="ghost"
           size="icon"
           aria-label={paused ? 'Play animation' : 'Pause animation'}
-          className="-ml-2 text-faint motion-reduce:invisible"
+          className="-ml-3.5 size-11 text-faint motion-reduce:invisible"
           onClick={() => setPaused(!paused)}
         >
           {paused ? <Play aria-hidden strokeWidth={1.5} /> : <Pause aria-hidden strokeWidth={1.5} />}

@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils';
 
 type State
   = | { status: 'loading' | 'idle' | 'failed' }
-    | { status: 'playing' | 'recent'; song: SpotifyTrack };
+    | { status: 'playing' | 'recent'; song: SpotifyTrack & { explicit?: boolean } };
 
 const headings: Record<State['status'], string> = {
   loading: 'Spotify',
@@ -43,7 +43,13 @@ async function loadSong(): Promise<State> {
   }
 }
 
-export default function NowPlaying({ className }: { className?: string }) {
+type NowPlayingProps = {
+  className?: string;
+  /** Full-width album art above the title, for the Now page. */
+  large?: boolean;
+};
+
+export default function NowPlaying({ className, large = false }: NowPlayingProps) {
   const [state, setState] = useState<State>({ status: 'loading' });
 
   useEffect(() => {
@@ -56,17 +62,19 @@ export default function NowPlaying({ className }: { className?: string }) {
 
   const song = 'song' in state ? state.song : null;
   const cover = song?.album.images[0]?.url;
+  // Without a song there is no art to show large.
+  const bigArt = large && (song !== null || state.status === 'loading');
 
   return (
-    <div aria-live="polite" className={cn('rounded-2xl border bg-card p-6', className)}>
+    <div aria-live="polite" className={cn('relative min-w-0 rounded-2xl border bg-card p-6', className)}>
       <p className="flex items-center gap-2 text-sm text-faint">
         {state.status === 'playing' && <span className="size-2 rounded-full bg-positive" aria-hidden />}
         {headings[state.status]}
       </p>
-      <div className="mt-4 flex items-center gap-4">
-        <div className="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-raised text-faint">
+      <div className={cn('mt-4 flex gap-4', bigArt ? 'flex-col' : 'items-center')}>
+        <div className={cn('flex shrink-0 items-center justify-center overflow-hidden rounded-lg bg-raised text-faint', bigArt ? 'aspect-square w-full' : 'size-16')}>
           {cover
-            ? <Image src={cover} alt="" width={64} height={64} className="size-full object-cover" />
+            ? <Image src={cover} alt="" width={large ? 480 : 64} height={large ? 480 : 64} className="size-full object-cover" />
             : <Music size={18} strokeWidth={1.5} aria-hidden />}
         </div>
         {song
@@ -76,11 +84,13 @@ export default function NowPlaying({ className }: { className?: string }) {
                   href={song.external_urls.spotify}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block truncate font-medium underline-offset-4 hover:underline"
+                  className="group font-medium after:absolute after:inset-0 after:rounded-2xl after:content-['']"
                 >
-                  {song.name}
+                  <span className={cn('underline-offset-4 group-hover:underline', large ? 'line-clamp-2 text-xl' : 'block truncate')}>{song.name}</span>
+                  <span className="sr-only"> (opens Spotify in a new tab)</span>
                 </a>
                 <p className="mt-1 truncate text-sm text-muted-foreground">
+                  {song.explicit && 'Explicit · '}
                   {song.artists.map(artist => artist.name).join(', ')}
                 </p>
               </div>
