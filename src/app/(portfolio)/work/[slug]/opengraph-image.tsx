@@ -8,7 +8,7 @@ import { profile } from '@/resources/profile';
 export function generateImageMetadata({ params }: { params: { slug: string } }) {
   return caseStudies.filter(({ slug }) => slug === params.slug).map(({ title }) => ({
     id: 'share',
-    alt: `${title}, a case study by ${profile.name}, ${profile.role}`,
+    alt: `${title}, a case study by ${profile.name}, ${profile.title}`,
     size: shareSize,
     contentType: 'image/jpeg',
   }));
@@ -17,5 +17,5 @@ export function generateImageMetadata({ params }: { params: { slug: string } }) 
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const study = caseStudies.find(item => item.slug === slug) ?? notFound();
-  return renderShareImage(study.title, `${profile.name}, ${profile.role}`);
+  return renderShareImage(study.title, `${profile.name}, ${profile.title}`);
 }

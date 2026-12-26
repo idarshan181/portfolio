@@ -5,11 +5,12 @@
 
 export const profile = {
   name: 'Darshan Patel',
+  /** How the site introduces me. My job and employer are facts for the career, /about and structured data. */
+  title: 'Technical Leader',
+  intro: 'designs systems, leads the engineers who build them and still writes code',
   role: 'Head of Technology',
   company: 'Focus FS',
   companyUrl: 'https://focusfs.com',
-  /** From the company's public website. Follows its name. */
-  companyMakes: 'makes software for mining, offshore oil and gas, utilities and emergency response',
   city: 'St.\u00A0John’s',
   region: 'Newfoundland and Labrador',
   country: 'Canada',

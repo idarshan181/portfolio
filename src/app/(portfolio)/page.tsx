@@ -14,8 +14,8 @@ import JsonLd, { profilePage, website } from '@/lib/json-ld';
 import { shareImages } from '@/lib/share-image';
 import { profile } from '@/resources/profile';
 
-const title = `${profile.name}, ${profile.role}`;
-const description = `${profile.name} is ${profile.role} at ${profile.company}, which ${profile.companyMakes}.`;
+const title = `${profile.name}, ${profile.title}`;
+const description = `${profile.name} ${profile.intro}. See the work, the career and open times for a call.`;
 
 export const metadata: Metadata = {
   title: { absolute: title },

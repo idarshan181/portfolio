@@ -21,10 +21,10 @@ export const viewport: Viewport = { themeColor: GROUND, colorScheme: 'light' };
 export const metadata: Metadata = {
   metadataBase: new URL(profile.url),
   title: {
-    default: `${profile.name}, ${profile.role}`,
+    default: `${profile.name}, ${profile.title}`,
     template: `%s | ${profile.name}`,
   },
-  description: `${profile.role} at ${profile.company} in ${profile.city}, Canada.`,
+  description: `${profile.name} ${profile.intro}.`,
   authors: [{ name: profile.name }],
   creator: profile.name,
   openGraph: {
