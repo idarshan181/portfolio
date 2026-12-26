@@ -32,14 +32,12 @@ export default function HomePage() {
   return (
     <>
       <JsonLd graph={[website, profilePage('/')]} />
-      <Rack>
-        <Hero />
-        <Career />
-      </Rack>
-      <Strengths />
-      <Story />
+      <Rack opening><Hero /></Rack>
       <Reach />
       <Pipeline />
+      <Strengths />
+      <Story />
+      <Rack><Career /></Rack>
       <DigitsHealth />
       <SideProjects />
       <Listening />

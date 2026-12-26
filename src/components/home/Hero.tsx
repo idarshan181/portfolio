@@ -1,26 +1,26 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import Brand from '@/components/general/Brand';
 import { Button } from '@/components/ui/button';
 import { profile, scale } from '@/resources/profile';
 
 /** Who I am, next to the rack that Rack.tsx draws. */
 export default function Hero() {
-  const [first, last] = profile.name.split(' ');
   return (
-    <section className="relative h-[max(720px,100svh)] overflow-clip md:h-[max(640px,100svh)]">
-      <h1 className="absolute left-[calc(var(--gutter)-.05em)] top-7 md:left-[calc(min(var(--gutter),8vw)-.05em)] text-[17vw] leading-[.95] tracking-[-.03em] md:top-[clamp(24px,4.6svh,52px)] md:text-[min(5.8vw,17svh)]">
-        <span className="block">{first}</span>
-        {' '}
-        <span className="block">{last}</span>
-      </h1>
-      <div className="absolute inset-x-[var(--gutter)] top-[calc(28px+35vw)] md:left-[min(var(--gutter),8vw)] md:bottom-[clamp(28px,5svh,56px)] md:right-auto md:top-auto md:w-[min(29vw,430px)]">
-        <p className="mb-2 font-display text-2xl font-black leading-[1.08] tracking-[-.02em] md:mb-3.5 md:text-[clamp(1.5rem,2.15vw,2.25rem)]">
-          {profile.title}
+    <section className="relative h-[var(--hero)] overflow-clip">
+      <Brand />
+      <div className="absolute inset-x-[var(--gutter)] top-[80px] md:right-auto md:top-1/2 md:w-[33vw] md:-translate-y-[46%]">
+        <p className="text-lead font-bold">{profile.title}</p>
+        <h1 className="mt-1.5 text-[min(9.3vw,3.5rem)] leading-[1] tracking-[-.022em] md:mt-3 md:text-[clamp(2.125rem,3.45vw,4.75rem)]">I design systems that perform at scale.</h1>
+        <p className="mt-3 leading-[1.4] md:mt-6 md:max-w-[27em] md:text-[clamp(1.0625rem,1.3vw,1.375rem)] md:leading-[1.45]">
+          I lead engineers across multiple projects in finance, health and safety, and oil and gas.
+          {/* On phones the next section says it, one short scroll away. */}
+          <span className="max-md:hidden">{` More than ${Number.parseInt(scale.organizations)} organizations have used a platform I built or led.`}</span>
         </p>
-        <p className="mb-4 leading-[1.4] md:mb-6 md:text-[clamp(1.0625rem,1.3vw,1.3125rem)] md:leading-[1.45]">
-          {`I design systems, lead engineers and write code across multiple projects in finance, health and safety, and oil and gas. More than ${Number.parseInt(scale.organizations)} organizations have used a platform I built or led.`}
+        <p className="mt-4 flex flex-wrap gap-2.5 max-md:[&>a]:min-h-12 max-md:[&>a]:px-4 max-md:[&>a]:text-base md:mt-8 md:gap-3">
+          <Button asChild><Link href="#contact">Pick a time to talk</Link></Button>
+          <Button asChild variant="ink"><Link href="/work">See my work</Link></Button>
         </p>
-        <Button asChild><Link href="#contact">Pick a time to talk</Link></Button>
       </div>
       <Image
         src={profile.photo}
@@ -28,8 +28,8 @@ export default function Hero() {
         width={580}
         height={580}
         priority
-        sizes="(min-width: 1000px) 31vw, 72vw"
-        className="pointer-events-none absolute bottom-0 right-[-12vw] w-[72vw] max-w-[560px] md:right-[-1.5vw] md:w-[min(31vw,56svh)]"
+        sizes="(min-width: 1000px) 29vw, 66vw"
+        className="pointer-events-none absolute bottom-0 right-[-8vw] w-[min(66vw,calc(var(--hero)-340px))] max-w-[560px] md:right-[-1.5vw] md:w-[min(29vw,52svh)]"
       />
     </section>
   );

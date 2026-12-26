@@ -1,5 +1,8 @@
 import type { PerspectiveCamera, Scene } from 'three';
 
+/** The angle of each joint of the arm, in degrees. */
+export type ArmPose = { shoulder: number; elbow: number; wrist: number; fingers: number };
+
 /** What the page tells each scene. Scenes read `stage.options` on every tick, so a change needs no restart. */
 export type SceneOptions = {
   rack: undefined;
@@ -7,7 +10,8 @@ export type SceneOptions = {
   strengths: { at: number };
   keys: undefined;
   counter: { playing: boolean; onCount: (count: number) => void };
-  arm: undefined;
+  /** Without a pose the arm follows the scroll. */
+  arm: { pose?: ArmPose; joint?: keyof ArmPose };
   deck: { playing: boolean; /** The cover on the record. */ cover?: string };
 };
 export type SceneName = keyof SceneOptions;

@@ -24,9 +24,9 @@ export default function AboutPage() {
   return (
     <>
       <JsonLd graph={[website, profilePage('/about'), paper]} />
-      <div className="relative overflow-clip bg-steel md:min-h-[max(600px,86svh)]">
-        <Page title="I lead technology and still write code" className="bg-transparent pb-8 md:w-[62%] md:pb-20">
-          <p className="mt-6 max-w-[30em] text-lead md:mt-8">{lead}</p>
+      <div className="relative flex min-h-[var(--hero)] flex-col overflow-clip bg-steel md:block md:min-h-[max(600px,86svh)]">
+        <Page title="I design systems and lead the people who build them" className="bg-transparent pb-3 pt-24 md:w-[62%] md:pb-20 md:pt-40">
+          <p className="mt-4 max-w-[30em] text-lead md:mt-8">{lead}</p>
         </Page>
         <Image
           src={profile.photo}
@@ -34,8 +34,8 @@ export default function AboutPage() {
           width={580}
           height={580}
           priority
-          sizes="(min-width: 1000px) 40vw, 92vw"
-          className="ml-auto mr-[-4vw] w-[92vw] max-w-[560px] md:absolute md:bottom-0 md:right-[2vw] md:mr-0 md:w-[min(40vw,560px)]"
+          sizes="(min-width: 1000px) 40vw, 80vw"
+          className="ml-auto mr-[-4vw] mt-auto w-[clamp(200px,calc(var(--hero)-364px),92vw)] max-w-[560px] md:absolute md:bottom-0 md:right-[2vw] md:mr-0 md:w-[min(40vw,560px)]"
         />
       </div>
 

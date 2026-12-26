@@ -1,9 +1,9 @@
 /** People in line. A big search takes much longer than a small one, and everybody behind it waits. */
-type Person = { big: boolean; lane: 0 | 1; at: 'line' | 'desk' | 'away'; x: number; y: number; done: number; /** Seconds stood still in line. */ stood: number; walk: number };
+type Person = { big: boolean; lane: 0 | 1; at: 'line' | 'desk' | 'away'; x: number; y: number; done: number; /** Speed over the last seconds: 1 is a free walk, 0 is standing still. */ speed: number; /** Had to stop, so they wait until it is their turn. */ held: boolean; walk: number };
 
 const EVERY = { small: 0.42, big: 3.4 };
 /** Seconds at the desk. Together they need more time than there is, so the line grows. Apart, both keep up. */
-const TAKES = { small: 0.2, big: 3.1 };
+const TAKES = { small: 0.16, big: 3.1 };
 
 export function queue(canvas: HTMLCanvasElement) {
   const x = canvas.getContext('2d')!;
@@ -13,12 +13,14 @@ export function queue(canvas: HTMLCanvasElement) {
   let W = 0;
   let H = 0;
   let split = false;
+  /** 1 is a normal day. */
+  let load = 1;
   let people: Person[] = [];
   let nextSmall = 0;
   let nextBig = 1;
   const desks: [Person | null, Person | null] = [null, null];
 
-  const small = () => W < 700;
+  const small = () => H < 350;
   /** The height of a person. */
   const tall = () => small() ? 56 : 112;
   const ground = (lane: number) => split ? H * (lane ? 0.97 : 0.46) : H * 0.75;
@@ -28,27 +30,29 @@ export function queue(canvas: HTMLCanvasElement) {
   const room = (p: Person) => tall() * (p.big ? 1.42 : 0.52);
   const stand = (p: Person) => deskX() + deskW() / 2 + (p.big ? tall() * 0.3 : 0);
 
-  /** Nobody joins a line that already goes out of the picture. */
+  const lastIn = (lane: number) => people.findLast(p => p.at === 'line' && p.lane === lane);
+  const laneOf = (big: boolean) => big && split ? 1 : 0;
+  /** Nobody joins a line that already goes well out of the picture. */
+  const full = (big: boolean) => (lastIn(laneOf(big))?.x ?? 0) < -tall() * 2.5;
   const enter = (big: boolean) => {
-    const lane = big && split ? 1 : 0;
-    const last = people.findLast(p => p.at === 'line' && p.lane === lane);
-    if (last && last.x < 0) {
-      return false;
-    }
-    const p: Person = { big, lane, at: 'line', x: 0, y: ground(lane), done: 0, stood: 0, walk: 0 };
+    const lane = laneOf(big);
+    const last = lastIn(lane);
+    const p: Person = { big, lane, at: 'line', x: 0, y: ground(lane), done: 0, speed: 1, held: false, walk: 0 };
     p.x = Math.min(-room(p) / 2, last ? last.x - (room(last) + room(p)) / 2 : 0);
     people.push(p);
-    return true;
   };
 
   const step = (dt: number) => {
-    nextSmall -= dt;
-    nextBig -= dt;
-    if (nextBig <= 0 && enter(true)) {
-      nextBig = EVERY.big;
+    // The clocks wait while a line is full, so the mix of small and big stays the same.
+    nextBig -= full(true) ? 0 : dt;
+    nextSmall -= full(false) ? 0 : dt;
+    if (nextBig <= 0 && !full(true)) {
+      enter(true);
+      nextBig = EVERY.big / load;
     }
-    if (nextSmall <= 0 && enter(false)) {
-      nextSmall = EVERY.small;
+    if (nextSmall <= 0 && !full(false)) {
+      enter(false);
+      nextSmall = EVERY.small / load;
     }
     const pace = Math.max(150, W * 0.2);
     for (const lane of [0, 1] as const) {
@@ -59,7 +63,8 @@ export function queue(canvas: HTMLCanvasElement) {
         const move = Math.max(-pace * 2, Math.min(spot - p.x, pace * dt));
         p.x += move;
         const arrived = spot - p.x < 3;
-        p.stood += arrived ? dt : 0;
+        p.speed += (Math.min(1, move / (pace * dt)) - p.speed) * Math.min(1, dt / 2);
+        p.held ||= p.speed < 0.6;
         p.walk += Math.abs(move);
         if (i === 0 && arrived && !desks[lane]) {
           p.at = 'desk';
@@ -173,6 +178,16 @@ export function queue(canvas: HTMLCanvasElement) {
       }
     },
     step,
+    /** How busy it is. */
+    busy(times: number) {
+      // The change shows at once: the next ones come sooner, or the ones still out of the picture stay home.
+      nextBig *= load / times;
+      nextSmall *= load / times;
+      if (times < load) {
+        people = people.filter(p => p.at !== 'line' || p.x > -room(p) / 2);
+      }
+      load = times;
+    },
     split(on: boolean) {
       split = on;
       for (const p of people) {
@@ -191,8 +206,8 @@ export function queue(canvas: HTMLCanvasElement) {
         people = [...people.filter(p => p.at !== 'line'), ...line];
       }
     },
-    /** Small ones who had to stop. They still wait while the line moves up a place. */
-    waiting: () => people.filter(p => p.at === 'line' && !p.big && p.stood > 0.3).length,
+    /** Small ones who are held up. */
+    waiting: () => people.filter(p => p.at === 'line' && !p.big && p.held).length,
     draw() {
       x.clearRect(0, 0, W, H);
       for (const lane of split ? [0, 1] : [0]) {

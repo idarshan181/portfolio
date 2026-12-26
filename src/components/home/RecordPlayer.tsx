@@ -70,9 +70,9 @@ export default function RecordPlayer({ top, last }: Props) {
         <div className="mt-12 md:col-span-2 md:mt-14">
           <h3>My top tracks</h3>
           <p className="mt-2">Choose one to put it on.</p>
-          <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-5 lg:grid-cols-10 lg:gap-x-3.5">
+          <ul className="mt-6 grid gap-x-4 gap-y-6 max-sm:-mx-[var(--gutter)] max-sm:mt-4 max-sm:snap-x max-sm:scroll-px-[var(--gutter)] max-sm:auto-cols-[38vw] max-sm:grid-flow-col max-sm:overflow-x-auto max-sm:px-[var(--gutter)] max-sm:py-2 max-sm:[scrollbar-width:none] sm:grid-cols-5 lg:grid-cols-10 lg:gap-x-3.5">
             {top.map((track, i) => (
-              <li key={track.id}>
+              <li key={track.id} className="snap-start">
                 <button
                   type="button"
                   aria-pressed={i === current}
@@ -84,7 +84,7 @@ export default function RecordPlayer({ top, last }: Props) {
                   className="group block w-full text-left"
                 >
                   <span className="relative block aspect-square overflow-hidden rounded-sm bg-ink-2 group-hover:outline group-hover:outline-[3px] group-hover:outline-yellow group-aria-pressed:outline group-aria-pressed:outline-[5px] group-aria-pressed:outline-yellow">
-                    {track.cover && <Image src={track.cover} alt="" fill sizes="(min-width: 1200px) 9vw, (min-width: 600px) 19vw, 45vw" className="object-cover" />}
+                    {track.cover && <Image src={track.cover} alt="" fill sizes="(min-width: 1200px) 9vw, (min-width: 600px) 19vw, 38vw" className="object-cover" />}
                   </span>
                   <span className="mt-2.5 line-clamp-2 text-base leading-tight group-aria-pressed:font-bold">{track.name}</span>
                 </button>

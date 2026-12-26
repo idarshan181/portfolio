@@ -39,7 +39,7 @@ function useAway() {
   useEffect(() => {
     let last = scrollY;
     const mark = () => {
-      const pinned = [...document.querySelectorAll('[data-stage]')].some(el => Math.abs(el.getBoundingClientRect().top) < 1);
+      const pinned = [...document.querySelectorAll<HTMLElement>('[data-stage]')].some(el => el.offsetHeight > 0 && Math.abs(el.getBoundingClientRect().top) < 1);
       if (pinned || scrollY < 80) {
         setAway(false);
       } else if (Math.abs(scrollY - last) > 4) {
