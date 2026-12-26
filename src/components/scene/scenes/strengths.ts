@@ -3,7 +3,7 @@ import type { Workshop } from '../machine';
 import type { SceneFactory } from '../types';
 import type { Paint } from '@/resources/profile';
 import * as THREE from 'three';
-import { job as parts } from '@/resources/profile';
+import { strengths as parts } from '@/resources/profile';
 import { frame } from '../camera';
 import { studio } from '../light';
 import { codeRoll, workshop, write } from '../machine';
@@ -15,9 +15,9 @@ const H = 2.7;
 const PITCH = 1.56;
 const FACE = 0.33;
 
-/** The controls of each module, in the order of `job`. The words are in the text beside it. */
+/** The controls of each module, in the order of `strengths`. The words are in the text beside it. */
 const modules: [Paint, (s: Workshop, g: Object3D) => void][] = [
-  // Architecture: services, and the cables between them
+  // Solve: services, and the cables between them
   ['white', ({ box, rod, add, paint }, g) => {
     const at = [[0, 0.5], [-0.42, -0.2], [0.42, -0.2], [-0.42, -0.9], [0.42, -0.9]];
     at.forEach(([x, y], i) => {
@@ -32,7 +32,7 @@ const modules: [Paint, (s: Workshop, g: Object3D) => void][] = [
       add(g, new THREE.TubeGeometry(curve, 28, 0.036, 10), paint.chrome, 0, 0, 0);
     }
   }],
-  // Delivery: several projects on their way to production
+  // Deliver: several projects on their way to production
   ['ink', ({ box, lamp, moving, paint }, g) => {
     [paint.yellow, paint.white, paint.white, paint.yellow, paint.white].forEach((material, i) => {
       const y = 0.52 - i * 0.36;
@@ -45,7 +45,7 @@ const modules: [Paint, (s: Workshop, g: Object3D) => void][] = [
       });
     });
   }],
-  // Security: a key, and one lamp each for who you are, what you see and what you change
+  // Protect: a key, and one lamp each for who you are, what you see and what you change
   ['yellow', ({ rod, box, lamp, moving, paint }, g) => {
     rod(g, paint.chrome, 0.44, 0.08, [0, 0.15, FACE + 0.02]);
     const barrel = new THREE.Group();
@@ -61,7 +61,7 @@ const modules: [Paint, (s: Workshop, g: Object3D) => void][] = [
       lamp(g, 'yellow', [x, -0.78, FACE + 0.03], t => turn(t) > 0.3 + i * 0.3, 0.075);
     });
   }],
-  // Team: ten people
+  // Teach: ten people
   ['white', ({ rod, add, moving, paint }, g) => {
     for (let i = 0; i < 10; i++) {
       const x = (i % 2 ? 0.34 : -0.34);
@@ -75,7 +75,7 @@ const modules: [Paint, (s: Workshop, g: Object3D) => void][] = [
       moving.push(t => (person.position.z = FACE + Math.max(0, Math.sin(t * 1.6 - i * 0.63)) ** 6 * 0.14));
     }
   }],
-  // Code
+  // Build: code
   ['ink', ({ display, box, lamp, paint }, g) => {
     display(g, [1.14, 1.3], [0, 0.05, FACE], codeRoll);
     for (let i = 0; i < 4; i++) {
@@ -85,8 +85,8 @@ const modules: [Paint, (s: Workshop, g: Object3D) => void][] = [
   }],
 ];
 
-/** The job as five modules in one case. The one in use comes forward. */
-const job: SceneFactory<'job'> = (stage) => {
+/** What I bring, as five modules in one case. The one in use comes forward. */
+const strengths: SceneFactory<'strengths'> = (stage) => {
   const shop = workshop();
   const { scene, paint, box, front, screw, moving } = shop;
   const m = narrow();
@@ -143,4 +143,4 @@ const job: SceneFactory<'job'> = (stage) => {
     },
   };
 };
-export default job;
+export default strengths;

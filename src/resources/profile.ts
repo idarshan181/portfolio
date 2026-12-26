@@ -1,7 +1,7 @@
 // The one source of facts for the site. Every number is confirmed; do not add unconfirmed ones.
 // Legal rule: an employer's name (Focus FS, PlayPower Labs) never stands beside an internal number,
 // in visible text, metadata or structured data. `career` therefore holds no numbers except dates,
-// and `job`, `scale` and caseStudies.ts name no employer.
+// and `strengths`, `scale` and caseStudies.ts name no employer.
 
 export const profile = {
   name: 'Darshan Patel',
@@ -133,13 +133,13 @@ export const career: CareerStep[] = [
   },
 ];
 
-/** The job of a Head of Technology: one module of the machine for each. No employer name here. */
-export const job = [
-  { id: 'architecture', title: 'Architecture', body: 'I decide how the platform is built. Separate services answer the heaviest lookups, which leaves the core API free for everything else.' },
-  { id: 'delivery', title: 'Delivery', body: 'I lead several projects at once, from the first client conversation to production. I work with clients directly to agree what we build and when. As technical lead I also took a major product module from MVP to release.' },
-  { id: 'security', title: 'Security', body: 'More than 20 organizations share the platform, so access has to be right. I set the standards for how people sign in, how we confirm who they are, and what each of them can see and change.' },
-  { id: 'team', title: 'Team', body: 'I lead a team of 10. New engineers get up to speed with me, and I mentor everyone through code review.' },
-  { id: 'code', title: 'Code', body: 'I still write it. Our builds take about 30% less time since I profiled them again and fixed how they restore their cache.' },
+/** What I bring to a team: one module of the machine for each, with proof. No employer name here. */
+export const strengths = [
+  { id: 'solve', title: 'Solve', body: 'When something keeps breaking, I find the cause. Background notifications kept failing on our platform, so I fixed the services that send them. They are stable now.' },
+  { id: 'deliver', title: 'Deliver', body: 'I see work through to the end. I took a major product module from first version to release, and I talk to clients myself to agree what we build and when.' },
+  { id: 'protect', title: 'Protect', body: 'I keep shared systems safe. More than 20 organizations use our platform, and I set the rules for who can sign in and what each person can see and change.' },
+  { id: 'teach', title: 'Teach', body: 'I help people get better. I lead a team of 10, bring new engineers up to speed myself and mentor everyone through code review.' },
+  { id: 'build', title: 'Build', body: 'I still write code. Our builds were slow, so I profiled them and fixed how they restore their cache. They now take about 30% less time.' },
 ] as const;
 
 /** Confirmed numbers, from the current platform and from earlier work. No employer name here. */

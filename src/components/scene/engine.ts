@@ -30,7 +30,7 @@ const scenes: {
   [N in SceneName]: () => Promise<{ default: SceneFactory<N> }>;
 } = {
   rack: () => import('./scenes/rack'),
-  job: () => import('./scenes/job'),
+  strengths: () => import('./scenes/strengths'),
   keys: () => import('./scenes/keys'),
   counter: () => import('./scenes/counter'),
   arm: () => import('./scenes/arm'),
