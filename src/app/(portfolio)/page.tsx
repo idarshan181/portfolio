@@ -4,7 +4,7 @@ import Contact from '@/components/home/Contact';
 import DigitsHealth from '@/components/home/DigitsHealth';
 import Hero from '@/components/home/Hero';
 import Job from '@/components/home/Job';
-import Listening from '@/components/home/Listening';
+import Live from '@/components/home/Live';
 import Pipeline from '@/components/home/Pipeline';
 import Rack from '@/components/home/Rack';
 import Reach from '@/components/home/Reach';
@@ -42,7 +42,7 @@ export default function HomePage() {
       <Pipeline />
       <DigitsHealth />
       <SideProjects />
-      <Listening />
+      <Live />
       <Contact />
     </>
   );
