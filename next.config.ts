@@ -1,6 +1,8 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
+  // The day of the build, for the site's own unit on the home page.
+  env: { BUILT_AT: new Date().toISOString() },
   images: {
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [
@@ -45,8 +47,8 @@ const nextConfig: NextConfig = {
       { source: '/projects', destination: '/work', permanent: true },
       { source: '/work/applied-ai', destination: '/work/digits-health', permanent: true },
       { source: '/resume', destination: '/about', permanent: true },
-      { source: '/now', destination: '/#listening', permanent: true },
-      { source: '/dashboard', destination: '/#listening', permanent: true },
+      { source: '/now', destination: '/#live', permanent: true },
+      { source: '/dashboard', destination: '/#live', permanent: true },
     ];
   },
   // Next.js sets good cache rules for pages, hashed files and images. A rule for every path here would replace them.

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { narrow } from '@/components/scene/plans';
 import { Button } from '@/components/ui/button';
+import { openSlots } from '@/lib/calendar';
 import { useNear } from '@/lib/use-near';
 import { cn } from '@/lib/utils';
 import { profile } from '@/resources/profile';
@@ -15,20 +16,12 @@ type State = { status: 'loading' | 'failed' } | { status: 'ready'; slots: string
 
 /** Real openings from the next two weeks, spread over the days and in full rows. */
 async function loadSlots(): Promise<string[]> {
-  const start = new Date();
-  const end = new Date(start.getTime() + DAYS * 86_400_000);
-  const query = new URLSearchParams({ eventTypeSlug: '30min', username: 'idarshan18', start: start.toISOString(), end: end.toISOString() });
-  const response = await fetch(`https://api.cal.com/v2/slots?${query}`, { headers: { 'cal-api-version': '2024-09-04' }, signal: AbortSignal.timeout(12_000) });
-  if (!response.ok) {
-    throw new Error(`Cal.com answered ${response.status}`);
-  }
-  const { data } = await response.json() as { data: Record<string, { start: string }[]> };
-  const days = Object.values(data).filter(day => day.length);
+  const days = await openSlots(DAYS);
   const most = wanted(narrow());
   const perDay = Math.max(2, Math.ceil(most / days.length));
   const picked = days.flatMap((day) => {
     const n = Math.min(perDay, day.length);
-    return Array.from({ length: n }, (_, i) => day[Math.floor((i + 0.5) * day.length / n)].start);
+    return Array.from({ length: n }, (_, i) => day[Math.floor((i + 0.5) * day.length / n)]);
   }).slice(0, most);
   const full = picked.length - picked.length % (narrow() ? 2 : 3);
   return full ? picked.slice(0, full) : picked;

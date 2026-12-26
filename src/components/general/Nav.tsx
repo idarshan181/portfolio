@@ -11,7 +11,7 @@ const items = [
   { label: 'Work', href: '/work', section: 'work' },
   { label: 'Career', href: '/#career', section: 'career' },
   { label: 'About', href: '/about' },
-  { label: 'Listening', href: '/#listening', section: 'listening' },
+  { label: 'Live', href: '/#live', section: 'live' },
   { label: 'Contact', href: '/contact', section: 'contact' },
 ];
 
