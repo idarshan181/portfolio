@@ -73,7 +73,7 @@ export default function Nav() {
       <nav
         aria-label="Main"
         className={cn(
-          'on-dark fixed bottom-[max(10px,env(safe-area-inset-bottom))] right-1/2 z-50 translate-x-1/2 rounded-lg bg-ink px-1 text-base font-semibold transition-transform duration-300 has-[:focus-visible]:translate-y-0 md:bottom-auto md:right-[var(--gutter)] md:top-4 md:translate-x-0 md:px-2',
+          'on-dark ring-1 ring-white/30 fixed bottom-[max(10px,env(safe-area-inset-bottom))] right-1/2 z-50 translate-x-1/2 rounded-lg bg-ink px-1 text-base font-semibold transition-transform duration-300 has-[:focus-visible]:translate-y-0 md:bottom-auto md:right-[var(--gutter)] md:top-4 md:translate-x-0 md:px-2',
           away && 'translate-y-[calc(100%+40px)] md:translate-y-[calc(-100%-20px)]',
         )}
       >
