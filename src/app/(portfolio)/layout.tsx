@@ -1,18 +1,13 @@
 import Footer from '@/components/general/Footer';
-import Navbar from '@/components/general/Navbar';
+import Nav from '@/components/general/Nav';
 
-export default async function MainLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function MainLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex flex-col min-h-screen w-full">
-      <Navbar />
-      <div className="flex-grow py-5 mx-2 pt-20 md:mx-36 text-xl [&_p]:my-6">
-        {children}
-      </div>
+    <>
+      <a href="#main" className="fixed left-4 top-[-80px] z-[60] bg-ink px-4 py-3 text-white focus:top-4">Skip to content</a>
+      <Nav />
+      <main id="main" tabIndex={-1} className="outline-none">{children}</main>
       <Footer />
-    </div>
+    </>
   );
 }

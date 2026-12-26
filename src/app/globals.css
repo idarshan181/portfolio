@@ -3,132 +3,155 @@
 @tailwind utilities;
 
 @layer base {
+  /* The one set of colours, for the page and for the 3D scenes (components/scene/paint.ts reads them). Light only. */
   :root {
-    --background: 210 20% 98%;
-    --foreground: 222.2 84% 4.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-    --primary: 221.2 83.2% 53.3%;
-    --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 221.2 83.2% 53.3%;
-    --radius: 0.75rem;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
+    color-scheme: light;
+
+    /* Grey, white and ink, with yellow as the one accent. Red is only for small signals: a lamp, a needle, an error. */
+    --color-yellow: #ffc91f;
+    --color-red: #dc2a0e;
+    --color-steel: #dfe3e6;
+    --color-steel-2: #cfd5d9;
+    --color-white: #fbfbf9;
+    --color-ink: #17181c;
+    --color-ink-2: #2c2e36;
+    --color-graphite: #26282f;
+
+    /* metal, and the tint of the contact shadows */
+    --color-chrome: #c9ccd0;
+    --color-dark: #0d0e11;
+    --color-shade: #46465c;
+
+    /* text */
+    --color-muted: #4a4c55;
+    --color-alert: #b01c04;
+    --color-focus: var(--color-ink);
+
+    --font-body: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
+    --gutter: 16px;
   }
 
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 217.2 91.2% 59.8%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 224.3 76.3% 48%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
+  @media (min-width: 1000px) {
+    :root {
+      --gutter: max(64px, calc((100vw - 1600px) / 2));
+    }
   }
-}
 
-@layer base {
   * {
     @apply border-border;
   }
+
+  html {
+    scroll-behavior: smooth;
+    scrollbar-color: var(--color-ink) var(--color-steel);
+    background: var(--color-steel);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html,
   body {
-    @apply bg-background text-foreground;
+    overflow-x: clip;
   }
 
-  .square-grid-bg2 {
-    background-color: #ffffff; /* Base color */
-    background-image:
-      linear-gradient(to right, #e5e5e5 1px, transparent 1px), linear-gradient(to bottom, #e5e5e5 1px, transparent 1px);
-    background-size: 20px 20px; /* Each square size */
-    width: 100%;
-    height: 100%;
+  body {
+    @apply bg-background font-sans text-body font-medium text-foreground antialiased;
+    font-variant-numeric: lining-nums;
   }
 
-  .square-grid-bg {
-    background-image:
-      radial-gradient(rgba(0, 255, 128, 1) 0.5px, transparent 1px),
-      radial-gradient(rgba(0, 0, 0, 0.8) 0.5px, transparent 1px);
-    background-size: 40px 40px;
-    background-color: white;
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: -1;
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-black;
+    font-synthesis: none;
+    line-height: 1;
+    letter-spacing: -0.022em;
+    overflow-wrap: break-word;
+    text-wrap: balance;
   }
 
-  .mask-radial {
-    mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 60%, rgba(0, 0, 0, 0) 100%);
-    -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 60%, rgba(0, 0, 0, 0) 100%);
-    mask-size: 100% 100%;
-    -webkit-mask-size: 100% 100%;
-    opacity: 0.4;
+  h2 {
+    @apply text-section;
+  }
+
+  h3 {
+    @apply text-title;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  main a:not([class]) {
+    @apply link;
+  }
+
+  ::selection {
+    background: var(--color-yellow);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Side margins, shared by every section. */
+  .shell {
+    padding-inline: var(--gutter);
+  }
+
+  /* For a section with a dark ground: light text and a focus ring you can see. */
+  .on-dark {
+    color: var(--color-white);
+    --color-focus: var(--color-yellow);
+  }
+
+  .link {
+    @apply underline decoration-2 underline-offset-[.16em];
+  }
+
+  /* The canvas fades in over its still, then the still goes, because it would show through the open parts. */
+  .scene-canvas {
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .scene-canvas[data-on] {
+    opacity: 1;
+  }
+
+  picture:has(~ .scene-canvas[data-on]) .scene-still {
+    opacity: 0;
+    transition: opacity 0s 0.3s;
+  }
+
+  .scenes-off .scene-canvas {
+    display: none;
+  }
+
+  .scenes-off .scene-still {
+    opacity: 1 !important;
   }
 }
 
 @layer utilities {
-  .diagonal-line-bg {
-    position: relative;
-    background-image:
-      linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
-      radial-gradient(ellipse at bottom right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 1) 100%);
-    background-size:
-      20px 20px,
-      20px 20px,
-      100%;
-    background-color: #000000;
-  }
-}
-
-.glass-effect {
-  background: rgba(255, 255, 255, 0.1); /* Transparent white for the background */
-  backdrop-filter: blur(10px); /* Blur the background */
-  -webkit-backdrop-filter: blur(10px); /* Safari support */
-  border-radius: 15px; /* Rounded corners */
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); /* Subtle shadow for depth */
-  border: 1px solid rgba(255, 255, 255, 0.2); /* Subtle border */
-  padding: 10px 20px; /* Space inside the div */
-}
-
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground;
+  /* The wide cut of the one typeface. */
+  .font-display {
+    font-stretch: 118%;
   }
 }

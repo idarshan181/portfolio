@@ -1,23 +1,9 @@
 import type { MetadataRoute } from 'next';
-import { getBaseUrl } from '@/utils/Helpers';
+import { UPDATED } from '@/lib/json-ld';
+import { caseStudies } from '@/resources/caseStudies';
+import { profile } from '@/resources/profile';
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = getBaseUrl();
-
-  // Add your static routes
-  const routes = [
-    '',
-    '/about',
-    '/projects',
-    '/dashboard',
-    '/contact',
-    '/resume',
-  ];
-
-  return routes.map(route => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date(),
-    changeFrequency: route === '' ? 'daily' : 'weekly',
-    priority: route === '' ? 1 : 0.8,
-  }));
+export default function sitemap(): MetadataRoute.Sitemap {
+  return ['', '/work', ...caseStudies.map(study => `/work/${study.slug}`), '/about', '/contact']
+    .map(path => ({ url: `${profile.url}${path}`, lastModified: UPDATED }));
 }

@@ -1,4 +1,3 @@
-// /app/actions/send-contact.ts
 'use server';
 
 import type { ContactFormValues } from '@/lib/contact-schema';
@@ -57,7 +56,7 @@ export async function sendContact(values: ContactFormValues) {
     const { error } = await new Resend(apiKey).emails.send({
       from: 'Darshan Patel <mail@idarshan18.com>',
       to: ['work.idarshan18@gmail.com'],
-      subject: `📬 New Contact Message from ${name}`,
+      subject: `New contact message from ${name}`,
       replyTo: email,
       html: generateContactHtml({ name, email, message, reason }),
     });
@@ -68,6 +67,7 @@ export async function sendContact(values: ContactFormValues) {
     return { success: true, rateLimited: false };
   } catch (err) {
     console.error('[SendContactError]', err);
+    // The turn stays used: giving it back would let a caller who can force errors send without limit.
     return {
       success: false,
       rateLimited: false,
@@ -95,7 +95,7 @@ function generateContactHtml({
 
   return `
     <div style="font-family: sans-serif; line-height: 1.5; padding: 16px;">
-      <h2>📬 New Contact Message</h2>
+      <h2>New contact message</h2>
       <p><strong>Name:</strong> ${safeName}</p>
       <p><strong>Email:</strong> <a href="mailto:${safeEmail}">${safeEmail}</a></p>
       <p><strong>Reason:</strong> ${safeReason}</p>
