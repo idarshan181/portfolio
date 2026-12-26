@@ -4,11 +4,11 @@ import armWide from '@/public/scenes/arm-wide.webp';
 import counterPhone from '@/public/scenes/counter-phone.webp';
 import counterWide from '@/public/scenes/counter-wide.webp';
 import deck from '@/public/scenes/deck.webp';
-import jobPhone from '@/public/scenes/job-phone.webp';
-import jobWide from '@/public/scenes/job-wide.webp';
 import keysPhone from '@/public/scenes/keys-phone.webp';
 import keysWide from '@/public/scenes/keys-wide.webp';
 import rack from '@/public/scenes/rack.webp';
+import strengthsPhone from '@/public/scenes/strengths-phone.webp';
+import strengthsWide from '@/public/scenes/strengths-wide.webp';
 
 /** The first picture whose media query matches is used. The last one has no query and is the default. */
 export type Still = { src: StaticImageData; media?: string }[];
@@ -18,7 +18,7 @@ const pair = (phone: StaticImageData, wide: StaticImageData): Still => [{ src: w
 /** One picture per scene, saved from its own canvas, so the swap to the moving scene cannot be seen. */
 export const stills = {
   rack: [{ src: rack }] as Still,
-  job: pair(jobPhone, jobWide),
+  strengths: pair(strengthsPhone, strengthsWide),
   keys: pair(keysPhone, keysWide),
   counter: pair(counterPhone, counterWide),
   arm: pair(armPhone, armWide),

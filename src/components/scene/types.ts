@@ -4,7 +4,7 @@ import type { PerspectiveCamera, Scene } from 'three';
 export type SceneOptions = {
   rack: undefined;
   /** The module in use, or -1. */
-  job: { at: number };
+  strengths: { at: number };
   keys: undefined;
   counter: { playing: boolean; onCount: (count: number) => void };
   arm: undefined;

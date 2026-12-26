@@ -20,7 +20,7 @@ export default function Hero() {
           {`at ${profile.company}`}
         </p>
         <p className="mb-4 leading-[1.4] md:mb-6 md:text-[clamp(1.0625rem,1.3vw,1.3125rem)] md:leading-[1.45]">
-          {`${profile.company} ${profile.companyMakes}. I decide how it is built, lead the team that builds it and still write code.`}
+          I build software for mining, offshore oil and gas, utilities and emergency response. I decide how it works, lead the team behind it and still write code.
         </p>
         <Button asChild><Link href="#contact">Pick a time to talk</Link></Button>
       </div>

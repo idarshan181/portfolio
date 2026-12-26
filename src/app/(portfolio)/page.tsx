@@ -3,19 +3,19 @@ import Career from '@/components/home/Career';
 import Contact from '@/components/home/Contact';
 import DigitsHealth from '@/components/home/DigitsHealth';
 import Hero from '@/components/home/Hero';
-import Job from '@/components/home/Job';
-import Live from '@/components/home/Live';
+import Listening from '@/components/home/Listening';
 import Pipeline from '@/components/home/Pipeline';
 import Rack from '@/components/home/Rack';
 import Reach from '@/components/home/Reach';
 import SideProjects from '@/components/home/SideProjects';
 import Story from '@/components/home/Story';
+import Strengths from '@/components/home/Strengths';
 import JsonLd, { profilePage, website } from '@/lib/json-ld';
 import { shareImages } from '@/lib/share-image';
 import { profile } from '@/resources/profile';
 
 const title = `${profile.name}, ${profile.role}`;
-const description = `${profile.name} is ${profile.role} at ${profile.company} in ${profile.city}, ${profile.region}. ${profile.company} ${profile.companyMakes}.`;
+const description = `${profile.name} is ${profile.role} at ${profile.company}, which ${profile.companyMakes}.`;
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -36,13 +36,13 @@ export default function HomePage() {
         <Hero />
         <Career />
       </Rack>
-      <Job />
+      <Strengths />
       <Story />
       <Reach />
       <Pipeline />
       <DigitsHealth />
       <SideProjects />
-      <Live />
+      <Listening />
       <Contact />
     </>
   );
