@@ -15,7 +15,7 @@ import { shareImages } from '@/lib/share-image';
 import { profile } from '@/resources/profile';
 
 const title = `${profile.name}, ${profile.role}`;
-const description = `${profile.name} is ${profile.role} at ${profile.company} in ${profile.city}, ${profile.region}. ${profile.company} ${profile.companyMakes}.`;
+const description = `${profile.name} is ${profile.role} at ${profile.company}, which ${profile.companyMakes}.`;
 
 export const metadata: Metadata = {
   title: { absolute: title },
