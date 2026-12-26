@@ -18,7 +18,7 @@ export default function Hero() {
           {profile.title}
         </p>
         <p className="mb-4 leading-[1.4] md:mb-6 md:text-[clamp(1.0625rem,1.3vw,1.3125rem)] md:leading-[1.45]">
-          {`I design systems, lead the engineers who build them and still write code. More than ${Number.parseInt(scale.organizations)} organizations have used a platform I built or led.`}
+          {`I design systems, lead engineers and write code across multiple projects in finance, health and safety, and oil and gas. More than ${Number.parseInt(scale.organizations)} organizations have used a platform I built or led.`}
         </p>
         <Button asChild><Link href="#contact">Pick a time to talk</Link></Button>
       </div>

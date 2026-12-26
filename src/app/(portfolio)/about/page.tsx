@@ -10,7 +10,7 @@ import { community, skills, spokenLanguages, story } from '@/resources/about';
 import { certifications, profile, publication } from '@/resources/profile';
 
 const title = `About ${profile.name}`;
-const description = `${profile.name} ${profile.intro}. Career, research, skills and education.`;
+const description = `${profile.name} ${profile.intro}. Career, research and skills.`;
 
 export const metadata: Metadata = {
   title: { absolute: title },

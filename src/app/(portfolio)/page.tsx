@@ -15,7 +15,7 @@ import { shareImages } from '@/lib/share-image';
 import { profile } from '@/resources/profile';
 
 const title = `${profile.name}, ${profile.title}`;
-const description = `${profile.name} ${profile.intro}. See the work, the career and open times for a call.`;
+const description = `${profile.name} ${profile.intro}. See the work and open times.`;
 
 export const metadata: Metadata = {
   title: { absolute: title },
