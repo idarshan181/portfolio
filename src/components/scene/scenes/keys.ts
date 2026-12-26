@@ -48,7 +48,7 @@ const keys: SceneFactory<'keys'> = (stage) => {
     replan: true,
     pose(cam, w, h) {
       frame(cam, w, h, m
-        ? { width: 9, height: 10.9, at: [0, 0, 0.1], yaw: -8 * deg, pitch: 58 * deg, fov: 22 }
+        ? { width: 9.8, height: 11.3, at: [0, 0, 0.1], yaw: -8 * deg, pitch: 58 * deg, fov: 22 }
         : { width: 16.6, height: 6.6, at: [0, 0, 0], yaw: -9 * deg, pitch: 42 * deg, fov: 20 });
     },
     tick(dt) {

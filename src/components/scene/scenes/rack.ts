@@ -143,12 +143,12 @@ const controls: ((s: Workshop, g: Object3D) => void)[] = [
   },
 ];
 
-/** The career as a rack. It is the opening, and then the camera goes from unit to unit while each one slides out. */
+/** The career as a rack. In the opening it stands. In the career section the camera goes from unit to unit while each one slides out. */
 const rack: SceneFactory<'rack'> = (stage) => {
   const shop = workshop();
   const { scene, paint, box, rod, front, screw, moving } = shop;
   const place = stage.canvas.closest('[data-rack]') ?? document.body;
-  const steps = place.querySelector('[data-steps]') ?? place;
+  const steps = place.querySelector('[data-steps]');
   const still = stage.canvas.parentElement!.querySelector('.scene-still')!;
 
   /* the frame */
@@ -174,7 +174,12 @@ const rack: SceneFactory<'rack'> = (stage) => {
     group.position.y = i * PITCH + PITCH / 2;
     scene.add(group);
     box(group, paint.steel, [W - 0.12, H - 0.06, DEPTH - 0.1], [0, 0, -0.05], 0.02);
-    const hit = box(group, paint[color], [W, H, 0.1], [0, 0, FRONT - 0.01], 0.035);
+    box(group, paint[color], [W, H, 0.1], [0, 0, FRONT - 0.01], 0.035);
+    // Reaches the next unit, so a click between two of them still counts.
+    const hit = new THREE.Mesh(new THREE.BoxGeometry(W, PITCH, 0.1));
+    hit.position.z = FRONT - 0.01;
+    hit.visible = false;
+    group.add(hit);
     front(group, color, [W - 0.08, H - 0.08], [0, 0, FRONT + 0.0415], 340, (x) => {
       write(x, start, 132, 100, 56, 650);
       write(x, label, 128, 206, 102);
@@ -234,8 +239,10 @@ const rack: SceneFactory<'rack'> = (stage) => {
   const look = () => {
     const { w, h } = stage;
     const phone = w < NARROW;
-    const r = steps.getBoundingClientRect();
-    const p = -r.top / (r.height / N);
+    // The opening has no steps, so there the rack only stands.
+    const r = steps?.getBoundingClientRect();
+    // On phones the next text takes over a little before its step reaches the top.
+    const p = r ? -r.top / (r.height / N) + (phone ? 0.2 : 0) : -9;
     const step = clamp(p, 0, N - 1);
     const i = Math.floor(step);
     const near = smooth(-1.55, -0.45, p);
@@ -244,7 +251,7 @@ const rack: SceneFactory<'rack'> = (stage) => {
     const box = still.getBoundingClientRect();
     const u = box.width / STILL.width;
     const open = { u, x: box.left - screen.left + STILL.x * u, y: box.top - screen.top + STILL.y * u };
-    const close = phone ? { u: w / 6.9, x: w * 0.5, y: h * 0.36, turn: -0.12 } : { u: Math.min(w * 0.52 / 6.2, h / 5.4), x: w * 0.685, y: h * 0.5, turn: -0.24 };
+    const close = phone ? { u: w / 6.9, x: w * 0.5, y: h * 0.52, turn: -0.12 } : { u: Math.min(w * 0.52 / 6.2, h / 5.4), x: w * 0.685, y: h * 0.5, turn: -0.24 };
     view.u = lerp(open.u, close.u, near);
     view.x = lerp(open.x, close.x, near);
     view.y = lerp(open.y, close.y, near);
@@ -258,7 +265,7 @@ const rack: SceneFactory<'rack'> = (stage) => {
   let sway = 0;
   let nod = 0;
   const unitAt = (x: number, y: number) => {
-    if (x < 0 || place.getBoundingClientRect().top < -innerHeight * 0.4 || document.elementFromPoint(x, y)?.closest('a, button, p, h1, h2, h3')) {
+    if (x < 0 || !stage.visible || place.getBoundingClientRect().top < -innerHeight * 0.4 || document.elementFromPoint(x, y)?.closest('a, button, p, h1, h2, h3')) {
       return -1;
     }
     const caster = new THREE.Raycaster();
@@ -270,7 +277,7 @@ const rack: SceneFactory<'rack'> = (stage) => {
   const goTo = (e: MouseEvent) => {
     const i = unitAt(e.clientX, e.clientY);
     if (i >= 0) {
-      steps.children[i].scrollIntoView();
+      document.querySelector('[data-steps]')?.children[i].scrollIntoView();
     }
   };
   document.addEventListener('click', goTo);

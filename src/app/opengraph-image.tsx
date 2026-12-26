@@ -7,5 +7,5 @@ export const size = shareSize;
 export const contentType = 'image/jpeg';
 
 export default function Image() {
-  return renderShareImage(`${profile.name},\n${profile.title}`);
+  return renderShareImage('I design systems\nthat perform\nat scale.', `${profile.name}, ${profile.title}`);
 }

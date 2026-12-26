@@ -29,11 +29,14 @@
 
     --font-body: var(--font-mona), ui-sans-serif, system-ui, sans-serif;
     --gutter: 16px;
+    /* The opening. On phones it ends above the menu bar, so the bar covers nothing. */
+    --hero: max(560px, calc(100svh - 66px));
   }
 
   @media (min-width: 1000px) {
     :root {
       --gutter: max(64px, calc((100vw - 1600px) / 2));
+      --hero: max(640px, 100svh);
     }
   }
 
@@ -113,6 +116,30 @@
   /* Side margins, shared by every section. */
   .shell {
     padding-inline: var(--gutter);
+  }
+
+  /* A range input as a fader: an ink track and a yellow knob. */
+  .slider {
+    @apply h-11 w-full cursor-pointer appearance-none bg-transparent;
+  }
+
+  .slider::-webkit-slider-runnable-track {
+    @apply h-1.5 rounded-full;
+    background: color-mix(in oklab, currentColor 35%, transparent);
+  }
+
+  .slider::-moz-range-track {
+    @apply h-1.5 rounded-full;
+    background: color-mix(in oklab, currentColor 35%, transparent);
+  }
+
+  .slider::-webkit-slider-thumb {
+    @apply h-9 w-6 appearance-none rounded-md border-2 border-ink bg-yellow;
+    margin-top: -15px;
+  }
+
+  .slider::-moz-range-thumb {
+    @apply h-8 w-5 rounded-md border-2 border-ink bg-yellow;
   }
 
   /* For a section with a dark ground: light text and a focus ring you can see. */

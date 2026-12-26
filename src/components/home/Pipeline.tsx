@@ -5,7 +5,7 @@ import { scale } from '@/resources/profile';
 export default function Pipeline() {
   const { assessments, days, perSecond, scans } = scale.pipeline;
   return (
-    <section aria-labelledby="pipeline-title" className="overflow-clip bg-white pb-16 pt-20 md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-center md:py-20">
+    <section aria-labelledby="pipeline-title" className="overflow-clip bg-steel pb-16 pt-20 md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-center md:py-20">
       <div className="shell md:pr-0">
         <h2 id="pipeline-title">
           <span className="mb-[.06em] block text-[17vw] leading-[.88] tracking-[-.04em] md:text-[clamp(3.4rem,8vw,9rem)]">{assessments}</span>

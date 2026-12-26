@@ -1,4 +1,4 @@
-import type { SceneFactory } from '../types';
+import type { ArmPose, SceneFactory } from '../types';
 import * as THREE from 'three';
 import { frame } from '../camera';
 import { pointer, pointerOver } from '../engine';
@@ -17,7 +17,7 @@ const HAND = 0.64;
 
 /**
  * A jointed arm on a test bench. As you scroll it goes through its exercises: shoulder, elbow, wrist, then fingers.
- * The joint that works turns red, and the dial behind it shows how far it has moved. It also follows the pointer.
+ * The joint that works turns red, and the dial behind it shows how far it has moved. It also follows the pointer, and the sliders under it.
  */
 const arm: SceneFactory<'arm'> = (stage) => {
   const { scene, box, screw, paint } = workshop();
@@ -177,15 +177,16 @@ const arm: SceneFactory<'arm'> = (stage) => {
   finger(0.43, 1.06, -0.16, [0.42, 0.28, 0.24], 0.112);
   finger(-0.6, 0.36, 0.95, [0.44, 0.34], 0.135);
 
-  /** 0 is at rest with the arm down, 1 is the end of the last exercise. */
-  const move = (v: number) => {
-    const part = (a: number, b: number) => smooth(a, b, v);
-    const busy = (a: number, b: number) => smooth(a - 0.03, a + 0.03, v) * (1 - smooth(b - 0.03, b + 0.03, v));
-    shoulder.set(lerp(12, 70, part(0, 0.3)) * deg, busy(0.02, 0.3));
-    elbow.set(lerp(84, 22, part(0.0, 0.25)) * deg + 66 * deg * part(0.27, 0.55), busy(0.28, 0.55));
-    wrist.set(lerp(-2, 26, part(0.5, 0.62)) * deg - 44 * deg * part(0.62, 0.76), busy(0.52, 0.76));
-    knuckle.color.copy(dark.color).lerp(P.yellow, busy(0.76, 1));
-    const curl = 0.34 * (1 - part(0.1, 0.5)) + part(0.76, 0.98);
+  /** Where the arm is. A pose of the visitor starts from here, so nothing jumps. */
+  let now: ArmPose = { shoulder: 0, elbow: 0, wrist: 0, fingers: 0 };
+  /** Sets every joint: angles in degrees, `curl` from 0 to 1, and how strongly each joint is lit. */
+  const set = (angles: { shoulder: number; elbow: number; wrist: number; curl: number }, lit: Record<keyof ArmPose, number>) => {
+    shoulder.set(angles.shoulder * deg, lit.shoulder);
+    elbow.set(angles.elbow * deg, lit.elbow);
+    wrist.set(angles.wrist * deg, lit.wrist);
+    knuckle.color.copy(dark.color).lerp(P.yellow, lit.fingers);
+    const { curl } = angles;
+    now = { shoulder: angles.shoulder, elbow: angles.elbow, wrist: angles.wrist, fingers: curl * 85 };
     for (const { group: j, i, finger: f, thumb } of joints) {
       const w = clamp(curl * 1.5 - f * 0.16);
       j.rotation.x = thumb ? curl * 0.25 : 0.08 + w * [0.72, 1.05, 0.8][i];
@@ -194,6 +195,19 @@ const arm: SceneFactory<'arm'> = (stage) => {
       }
     }
   };
+  /** The exercises. 0 is at rest with the arm down, 1 is the end of the last one. */
+  const move = (v: number) => {
+    const part = (a: number, b: number) => smooth(a, b, v);
+    const busy = (a: number, b: number) => smooth(a - 0.03, a + 0.03, v) * (1 - smooth(b - 0.03, b + 0.03, v));
+    set({
+      shoulder: lerp(12, 70, part(0, 0.3)),
+      elbow: lerp(84, 22, part(0, 0.25)) + 66 * part(0.27, 0.55),
+      wrist: lerp(-2, 26, part(0.5, 0.62)) - 44 * part(0.62, 0.76),
+      curl: 0.34 * (1 - part(0.1, 0.5)) + part(0.76, 0.98),
+    }, { shoulder: busy(0.02, 0.3), elbow: busy(0.28, 0.55), wrist: busy(0.52, 0.76), fingers: busy(0.76, 1) });
+  };
+  let own = false;
+  let lit = { shoulder: 0, elbow: 0, wrist: 0, fingers: 0 };
   let c = 0;
   let key = -1;
   move(0);
@@ -212,6 +226,24 @@ const arm: SceneFactory<'arm'> = (stage) => {
       });
     },
     tick(dt) {
+      const { pose, joint: chosen } = stage.options;
+      if (pose) {
+        const from = now;
+        const names = ['shoulder', 'elbow', 'wrist', 'fingers'] as const;
+        const ease = (a: Record<typeof names[number], number>, to: (name: typeof names[number]) => number) =>
+          Object.fromEntries(names.map(name => [name, damp(a[name], to(name), 12, dt)])) as ArmPose;
+        const next = ease(from, name => pose[name]);
+        const nextLit = ease(lit, name => name === chosen ? 1 : 0);
+        const still = own && names.every(name => Math.abs(next[name] - pose[name]) < 0.05 && Math.abs(nextLit[name] - lit[name]) < 0.002);
+        own = true;
+        lit = nextLit;
+        if (still) {
+          return false;
+        }
+        set({ ...next, curl: next.fingers / 85 }, lit);
+        stage.shadow = true;
+        return true;
+      }
       const b = stage.canvas.getBoundingClientRect();
       const share = (innerHeight - b.top) / (innerHeight + b.height);
       const to = pointerOver(stage.canvas)

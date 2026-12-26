@@ -1,5 +1,5 @@
 import type { CaseStudy } from '@/resources/caseStudies';
-import ArmScene from './ArmScene';
+import Arm from './Arm';
 import Counter from './Counter';
 import Queue from './Queue';
 
@@ -7,5 +7,5 @@ import Queue from './Queue';
 export const pieces = {
   'multi-tenant-platform': { ground: 'bg-ink on-dark', Picture: Queue },
   'document-pipeline': { ground: 'bg-white', Picture: Counter },
-  'digits-health': { ground: 'bg-steel', Picture: ArmScene },
+  'digits-health': { ground: 'bg-steel', Picture: Arm },
 } as const satisfies Record<CaseStudy['slug'], unknown>;
