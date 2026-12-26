@@ -7,10 +7,9 @@
   :root {
     color-scheme: light;
 
-    /* Grey, white and ink, with yellow as the one accent. Red and green are only for small signals: a lamp, a needle, an error. */
+    /* Grey, white and ink, with yellow as the one accent. Red is only for small signals: a lamp, a needle, an error. */
     --color-yellow: #ffc91f;
     --color-red: #dc2a0e;
-    --color-go: #35c46a;
     --color-steel: #dfe3e6;
     --color-steel-2: #cfd5d9;
     --color-white: #fbfbf9;

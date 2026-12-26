@@ -5,7 +5,7 @@ import plugin from 'tailwindcss/plugin';
 // Opacity modifiers (bg-ink/50) work on every token.
 const token = (name: string) => `color-mix(in oklab, var(--color-${name}) calc(<alpha-value> * 100%), transparent)`;
 
-const paints = ['yellow', 'red', 'go', 'steel', 'steel-2', 'white', 'ink', 'ink-2', 'graphite'];
+const paints = ['yellow', 'red', 'steel', 'steel-2', 'white', 'ink', 'ink-2', 'graphite'];
 
 export default {
   content: ['./src/**/*.{js,ts,jsx,tsx}'],
