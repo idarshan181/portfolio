@@ -7,5 +7,5 @@ export const size = shareSize;
 export const contentType = 'image/jpeg';
 
 export default function Image() {
-  return renderShareImage(`${profile.name},\n${profile.role}`);
+  return renderShareImage(`${profile.name},\n${profile.title}`);
 }

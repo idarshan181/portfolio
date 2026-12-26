@@ -24,7 +24,7 @@ export async function renderShareImage(title: string, above?: string) {
         <img src={`data:image/jpeg;base64,${Buffer.from(picture).toString('base64')}`} alt="" width={shareSize.width} height={shareSize.height} style={{ position: 'absolute' }} />
         <div style={{ display: 'flex', flexDirection: 'column', width: 640, padding: '52px 0 0 52px' }}>
           {above && <div style={{ display: 'flex', columnGap: 8, marginBottom: 20, fontSize: 25 }}>{words(above)}</div>}
-          {title.split('\n').map(line => <div key={line} style={{ display: 'flex', flexWrap: 'wrap', columnGap: above ? 13 : 16, fontSize: above ? 56 : 62, lineHeight: 1.04, letterSpacing: '-0.025em' }}>{words(line)}</div>)}
+          {title.split('\n').map(line => <div key={line} style={{ display: 'flex', flexWrap: 'wrap', columnGap: above ? 13 : 16, fontSize: above ? 56 : 55, lineHeight: 1.04, letterSpacing: '-0.025em' }}>{words(line)}</div>)}
         </div>
       </div>
     ),

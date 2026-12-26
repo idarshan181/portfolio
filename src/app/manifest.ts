@@ -4,9 +4,9 @@ import { profile } from '@/resources/profile';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${profile.name}, ${profile.role}`,
+    name: `${profile.name}, ${profile.title}`,
     short_name: profile.name,
-    description: `${profile.name} is ${profile.role} at ${profile.company} in ${profile.city}, ${profile.country}.`,
+    description: `${profile.name} ${profile.intro}.`,
     start_url: '/',
     display: 'browser',
     background_color: GROUND,

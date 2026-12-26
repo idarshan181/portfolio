@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { profile } from '@/resources/profile';
+import { profile, scale } from '@/resources/profile';
 
 /** Who I am, next to the rack that Rack.tsx draws. */
 export default function Hero() {
@@ -15,12 +15,10 @@ export default function Hero() {
       </h1>
       <div className="absolute inset-x-[var(--gutter)] top-[calc(28px+35vw)] md:left-[min(var(--gutter),8vw)] md:bottom-[clamp(28px,5svh,56px)] md:right-auto md:top-auto md:w-[min(29vw,430px)]">
         <p className="mb-2 font-display text-2xl font-black leading-[1.08] tracking-[-.02em] md:mb-3.5 md:text-[clamp(1.5rem,2.15vw,2.25rem)]">
-          <span className="block">{profile.role}</span>
-          {' '}
-          {`at ${profile.company}`}
+          {profile.title}
         </p>
         <p className="mb-4 leading-[1.4] md:mb-6 md:text-[clamp(1.0625rem,1.3vw,1.3125rem)] md:leading-[1.45]">
-          I build software for mining, offshore oil and gas, utilities and emergency response. I decide how it works, lead the team behind it and still write code.
+          {`I design systems, lead engineers and write code across multiple projects in finance, health and safety, and oil and gas. More than ${Number.parseInt(scale.organizations)} organizations have used a platform I built or led.`}
         </p>
         <Button asChild><Link href="#contact">Pick a time to talk</Link></Button>
       </div>

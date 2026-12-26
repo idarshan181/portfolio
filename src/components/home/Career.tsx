@@ -8,7 +8,7 @@ export default function Career() {
   return (
     <section id="career" data-nav="career" aria-labelledby="career-title" className="relative flat:bg-white flat:py-20">
       <div className="flex h-[80svh] items-end px-4 pb-10 md:items-center md:px-[var(--gutter)] md:pb-0 flat:!h-auto flat:!pb-12">
-        <h2 id="career-title" className={`${card} md:text-[clamp(2.5rem,3.7vw,4.25rem)]`}>Ten years from student to Head of Technology</h2>
+        <h2 id="career-title" className={`${card} md:text-[clamp(2.5rem,3.7vw,4.25rem)]`}>Ten years from student to technical leader</h2>
       </div>
       <ol data-steps className="flat:grid flat:gap-12 flat:md:grid-cols-2">
         {career.map(({ title, org, period, line }) => (

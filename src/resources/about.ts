@@ -1,7 +1,7 @@
 // Copy and records used only on /about. Shared facts, with the career table, stay in profile.ts.
 
 export const story = [
-  'I’m Head of Technology at Focus FS in St.\u00A0John’s. The company makes software for high-risk work: mining, offshore oil and gas, utilities and emergency response. I set the architecture, own delivery, mentor the engineers and still write code.',
+  'I design systems and lead engineers across multiple projects in finance, health and safety, and oil and gas, and I see the work through to release. Today I’m Head of Technology at Focus FS in St.\u00A0John’s.',
   'I started at PlayPower Labs in 2019 while studying information technology at Nirma University, and stayed until August 2023. Then I did a master’s in computer engineering at Memorial University.',
   'I also work part time as a consultant on Digits Health, which assesses the hand, wrist, elbow, shoulder and arm. Before that I researched the same problem at Western University, from June 2025 to September 2026, starting with the hand.',
 ];
