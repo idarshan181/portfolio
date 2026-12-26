@@ -1,56 +1,39 @@
-/* eslint-disable react-dom/no-dangerously-set-innerhtml */
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
-import { ThemeProvider } from 'next-themes';
-
-import { Geist, Geist_Mono } from 'next/font/google';
-import { Toaster } from '@/components/ui/sonner';
+import localFont from 'next/font/local';
+import { GROUND } from '@/lib/share-image';
+import { profile } from '@/resources/profile';
 import './globals.css';
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
-  subsets: ['latin'],
+// Mona Sans from Google Fonts, cut down to the weights, widths and Western European letters in use.
+const mona = localFont({
+  variable: '--font-mona',
+  src: '../assets/fonts/Mona-Sans.woff2',
+  weight: '450 850',
+  declarations: [{ prop: 'font-stretch', value: '100% 118%' }],
 });
 
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
-});
+export const viewport: Viewport = { themeColor: GROUND, colorScheme: 'light' };
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://idarshan18.com'),
-  manifest: '/site.webmanifest',
+  metadataBase: new URL(profile.url),
   title: {
-    default: 'Darshan Patel | Full Stack Developer',
-    template: '%s | Darshan Patel',
+    default: `${profile.name}, ${profile.role}`,
+    template: `%s | ${profile.name}`,
   },
-  description: 'Full Stack Developer specializing in React, Next.js, and TypeScript. Building scalable web applications with modern technologies.',
-  keywords: ['Darshan Patel', 'Full Stack Developer', 'React Developer', 'Next.js', 'TypeScript', 'Darshan Patel MUN', 'Darshan Patel Memorial University', 'Darshan Patel Software Developer', 'Darshan Patel PlayPower Labs', 'Darshan Patel Full Stack Developer'],
-  authors: [{ name: 'Darshan Patel' }],
-  creator: 'Darshan Patel',
+  description: `${profile.role} at ${profile.company} in ${profile.city}, Canada.`,
+  authors: [{ name: profile.name }],
+  creator: profile.name,
   openGraph: {
     type: 'website',
-    locale: 'en_US',
-    url: 'https://idarshan18.com',
-    siteName: 'Darshan Patel - Portfolio',
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'Darshan Patel - Full Stack Developer',
-      },
-    ],
+    locale: 'en_CA',
+    siteName: profile.name,
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Darshan Patel | Full Stack Developer',
-    description: 'Full Stack Developer specializing in React, Next.js, and TypeScript',
-    images: ['/og-image.png'],
-  },
+  // Titles and images are filled in from each page's openGraph.
+  twitter: { card: 'summary_large_image' },
   robots: {
     index: true,
     follow: true,
@@ -62,71 +45,15 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  icons: [
-    {
-      rel: 'apple-touch-icon',
-      url: '/apple-touch-icon.png',
-    },
-    {
-      rel: 'icon',
-      type: 'image/png',
-      sizes: '32x32',
-      url: '/favicon-32x32.png',
-    },
-    {
-      rel: 'icon',
-      type: 'image/png',
-      sizes: '16x16',
-      url: '/favicon-16x16.png',
-    },
-    {
-      rel: 'icon',
-      url: '/favicon.ico',
-    },
-  ],
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <head>
-        <script
-          type="application/ld+json"
-          // biome-ignore lint/security/noDangerouslySetInnerHtml: <explanation>
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'Person',
-              'name': 'Darshan Patel',
-              'url': 'https://idarshan18.com',
-              'jobTitle': 'Full Stack Developer',
-              'sameAs': [
-                'https://github.com/idarshan181',
-                'https://linkedin.com/in/idarshan18',
-              ],
-            }),
-          }}
-        />
-      </head>
-
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <Toaster richColors closeButton />
-          {children}
-          <Analytics />
-          <SpeedInsights />
-        </ThemeProvider>
+    <html lang="en" data-scroll-behavior="smooth" className={mona.variable} suppressHydrationWarning>
+      <body>
+        {children}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

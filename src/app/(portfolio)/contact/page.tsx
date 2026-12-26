@@ -1,186 +1,43 @@
-'use client';
+import type { Metadata } from 'next';
+import ContactForm from '@/components/contact/ContactForm';
+import CopyEmail from '@/components/general/CopyEmail';
+import OpenTimes from '@/components/general/OpenTimes';
+import Page from '@/components/general/Page';
+import { shareImages } from '@/lib/share-image';
+import { profile } from '@/resources/profile';
 
-import type { ContactFormValues } from '@/lib/contact-schema';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { Loader2 } from 'lucide-react';
-import { useState } from 'react';
-import { useForm } from 'react-hook-form';
-import { toast } from 'sonner';
-import { sendContact } from '@/app/actions/send-contact';
-import Cal from '@/components/general/Cal';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from '@/components/ui/form';
-import { Input } from '@/components/ui/input';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
-import { Textarea } from '@/components/ui/textarea';
-import { contactFormSchema } from '@/lib/contact-schema';
+const title = `Contact ${profile.name}`;
+const description = `Book a 30 minute call with ${profile.name}, ${profile.role} at ${profile.company}, or send a message.`;
+
+export const metadata: Metadata = {
+  title: { absolute: title },
+  description,
+  alternates: { canonical: '/contact' },
+  openGraph: { title, description, type: 'website', url: '/contact', siteName: profile.name, images: shareImages },
+};
 
 export default function ContactPage() {
-  const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const form = useForm<ContactFormValues>({
-    resolver: zodResolver(contactFormSchema),
-    defaultValues: {
-      name: '',
-      email: '',
-      message: '',
-      reason: '',
-    },
-  });
-
-  const onSubmit = async (data: ContactFormValues) => {
-    setIsSubmitting(true);
-    try {
-      const result = await sendContact(data);
-
-      if (result?.rateLimited) {
-        toast.error('Too many requests', {
-          description: result.message ?? 'Please wait 10 minutes before trying again.',
-        });
-        return;
-      }
-
-      if (!result?.success) {
-        toast.error('Something went wrong', {
-          description: result.message ?? 'Please try again later.',
-        });
-        return;
-      }
-
-      toast('Message sent successfully!', {
-        description: 'Thanks for reaching out. I’ll get back to you soon.',
-      });
-      form.reset();
-    } catch {
-      toast.error('Unexpected error occurred', {
-        description: 'Please try again later.',
-      });
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background">
-      <Card className="w-full max-w-md">
-        <CardHeader>
-          <CardTitle>Contact Me</CardTitle>
-          <CardDescription>Have a question? I'd love to hear from you.</CardDescription>
-        </CardHeader>
+    <>
+      {/* The heading and the text stand in the first column, the times in the second. */}
+      <Page
+        title="Pick a time, or send a message"
+        lead={`Tell me what you are building or who you are hiring. I am in ${profile.city}, 90 minutes ahead of Toronto and New York.`}
+        className="md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:grid-rows-[auto_auto_1fr] md:gap-x-16 md:[&>:not(a)]:col-start-1"
+      >
+        <div className="mt-8">
+          <CopyEmail />
+          <p className="mt-4"><a href="#message" className="link inline-flex min-h-11 items-center">Send a message with the form</a></p>
+        </div>
+        <section aria-label="Open times" className="mt-10 md:!col-start-2 md:row-span-3 md:row-start-1 md:mt-2">
+          <OpenTimes />
+        </section>
+      </Page>
 
-        <CardContent>
-          <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-              <FormField
-                control={form.control}
-                name="name"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Name</FormLabel>
-                    <FormControl>
-                      <Input placeholder="Your name" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <FormField
-                control={form.control}
-                name="email"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Email</FormLabel>
-                    <FormControl>
-                      <Input placeholder="your@email.com" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <FormField
-                control={form.control}
-                name="reason"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>
-                      Reason for reaching out
-                      {' '}
-                      <span className="text-muted-foreground">(optional)</span>
-                    </FormLabel>
-                    <Select onValueChange={field.onChange} value={field.value}>
-                      <FormControl>
-                        <SelectTrigger>
-                          <SelectValue placeholder="Select a reason" />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        <SelectItem value="job">Job opportunity</SelectItem>
-                        <SelectItem value="side-project">Side project idea</SelectItem>
-                        <SelectItem value="consulting">Consulting or freelance</SelectItem>
-                        <SelectItem value="mentorship">Mentorship</SelectItem>
-                        <SelectItem value="hi">Just saying hi 👋</SelectItem>
-                        <SelectItem value="other">Other</SelectItem>
-                      </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <FormField
-                control={form.control}
-                name="message"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Message</FormLabel>
-                    <FormControl>
-                      <Textarea
-                        placeholder="Your message..."
-                        className="min-h-[120px]"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <Button type="submit" className="w-full" disabled={isSubmitting}>
-                {isSubmitting
-                  ? (
-                      <>
-                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                        Sending...
-                      </>
-                    )
-                  : (
-                      'Send Message'
-                    )}
-              </Button>
-            </form>
-          </Form>
-          <div className="mt-6 flex flex-col items-center gap-2 text-sm text-muted-foreground">
-            <span>Prefer to talk?</span>
-            <Cal className="w-full" />
-          </div>
-        </CardContent>
-      </Card>
-    </div>
+      <section id="message" aria-labelledby="message-title" className="shell bg-white py-20 md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-16 md:py-28">
+        <h2 id="message-title" className="mb-8">Send a message</h2>
+        <ContactForm />
+      </section>
+    </>
   );
 }

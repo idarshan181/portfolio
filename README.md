@@ -1,134 +1,35 @@
----
-title: "Darshan Patel - Portfolio"
-description: "A high-performance, SEO-optimized portfolio website built with Next.js, showcasing projects, achievements, and more."
----
+# idarshan18.com
 
-# 🚀 **Darshan Patel - Portfolio**
+My portfolio. The home page is a server rack with one unit for each step of my career, drawn in the browser with three.js.
 
-A **modern, high-performance portfolio** built with **Next.js** to showcase **projects, achievements, blogs, resume, and GitHub metrics**. This site highlights **skills, work experience, and technical expertise** while ensuring **SEO optimization, fast loading times, and a responsive UI**.
+It runs on Next.js, TypeScript and Tailwind CSS, and deploys to Vercel from `master`.
 
-The goal of this portfolio is to provide **recruiters and hiring managers** with an easy way to explore **projects, contributions, and key skills**, all within a **minimal, professional, and engaging interface**.
-
-## 🌟 Features
-
-### ✅ Completed
-- ✅ **Next.js 15** with **App Router**
-- ✅ **SEO Optimization** (Meta Tags, Open Graph, JSON-LD)
-- ✅ **Projects Showcase** with case studies and live demos
-- ✅ **Resume Download** and online preview
-- ✅ **Dark Mode Toggle**
-- ✅ **Shadcn Components** for a clean, modern UI
-- ✅ **Automated Deployment with CI/CD**
-
-### ⏳ Upcoming Features
-- ⏳ **Blog Integration** with Sanity CMS
-- ⏳ **Interactive Skill Visualization**
-- ⏳ **Case Studies for Major Projects**
-- ⏳ **GitHub Metrics** to display contributions
-- ⏳ **Spotify API Integration** to show recently played songs
-
----
-
-## 🛠️ **Tech Stack**
-
-- **Frontend**: Next.js (TypeScript), TailwindCSS, Shadcn
-- **CMS**: Sanity CMS for blogs & project content
-- **Deployment**: Vercel (Auto-deploy enabled)
-- **Analytics & SEO**: Vercel, OpenGraph, JSON-LD
-- **Monitoring** : Sentry
-
----
-
-## 📋 **Prerequisites**
-
-To set up and run the project locally, ensure you have:
-- **Node.js** & **NPM** installed
-- **Sanity CMS** set up for blogs (optional)
-
----
-
-## 🔧 **Installation & Setup**
-
-### 1️⃣ Clone the repository
+## Run it
 
 ```sh
-git clone https://github.com/idarshan181/portfolio.git
-cd portfolio
-
-npm install
-
-npm run dev
+pnpm install
+pnpm dev
 ```
 
-## 📁 Project Structure
+The pages work without any environment variables. Music and the contact form need these in `.env.local`:
+
+| Variable | Used for |
+|---|---|
+| `NEXT_PUBLIC_SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`, `SPOTIFY_REFRESH_TOKEN`, `NEXT_PUBLIC_SPOTIFY_REDIRECT_URI` | The record player and track list |
+| `RESEND_API_KEY` | Sending messages from the contact form |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Limiting how often the form can be sent |
+
+## Where things are
+
+- `src/resources`: every fact on the site, including the career and the case studies. Change text here first.
+- `src/components/scene`: the 3D machines. Each file in `scenes` is one of them.
+- `src/components/home`: the sections of the home page, in order.
+- `public/scenes`: still pictures shown before the 3D loads, or in place of it.
+
+## Before pushing
+
+```sh
+pnpm lint
+pnpm check-types
+pnpm build
 ```
-├── README.mdx
-├── package.json
-├── src/
-│   ├── app/
-│   │   ├── home/
-│   │   ├── projects/
-│   │   ├── blog/
-│   │   ├── resume/
-│   │   ├── about/
-│   │   ├── api/
-│   │   │   ├── spotify/
-│   │   │   ├── github/
-│   │   │   └── analytics/
-│   ├── components/
-│   ├── hooks/
-│   ├── utils/
-│   ├── lib/
-│   └── public/
-└── tsconfig.json
-```
-
-## 📝 Environment Variables (.env)
-
-Create a .env file in the root directory and include the following variables:
-
-```
-NEXT_PUBLIC_SANITY_PROJECT_ID=
-NEXT_PUBLIC_SANITY_DATASET=
-NEXT_PUBLIC_SPOTIFY_CLIENT_ID=
-SPOTIFY_CLIENT_SECRET=
-SPOTIFY_REFRESH_TOKEN=
-NEXT_PUBLIC_SPOTIFY_REDIRECT_URI=
-RESEND_API_KEY=
-UPSTASH_REDIS_REST_URL=
-UPSTASH_REDIS_REST_TOKEN=
-NEXT_PUBLIC_GITHUB_ACCESS_TOKEN=
-NEXTAUTH_SECRET=
-NEXTAUTH_URL=
-```
-
-## 🚀 Deployment
-
-This portfolio is automatically deployed using Vercel.
-
-For production build:
-
-```
-npm run build
-npm start
-```
-
-## 🔍 API Documentation
-
-### API routes available at /api/:
-
-- /api/spotify - Fetches recently played songs
-
-- /api/github - Fetches GitHub contributions
-
-- /api/analytics - Tracks page views and user interactions
-
-## ✨ Connect with Me
-
-🌐 **Portfolio**: [idarshan18.com](https://idarshan18.com)
-
-💼 **LinkedIn**: [linkedin.com/in/idarshan18](https://linkedin.com/in/idarshan18)
-
-🐙 **GitHub**: [github.com/idarshan181](https://github.com/idarshan181)
-
-🚀 Built with ❤️ by **Darshan Patel**

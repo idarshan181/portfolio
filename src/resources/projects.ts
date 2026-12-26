@@ -1,78 +1,47 @@
-import type { ExternalLink, Github, Globe } from 'lucide-react';
-
 export type Project = {
   id: string;
-  title: string;
-  description: string;
-  image: string;
-  tags: string[];
-  github?: string;
-  demo?: string;
-  featured: boolean;
+  name: string;
+  line: string;
+  stack: string;
+  /** Left out when there is no screenshot. */
+  image?: { src: string; alt: string; width: number; height: number };
+  links: { label: string; href: string }[];
 };
 
-export type ProjectLink = {
-  url: string;
-  label: string;
-  icon: typeof Github | typeof Globe | typeof ExternalLink;
-};
-
+/** The four side projects, in the order of the page. */
 export const projects: Project[] = [
   {
-    id: 'portfolio',
-    title: 'Personal Portfolio Website',
-    description: 'A modern portfolio website built with Next.js, TypeScript, and Tailwind CSS. Features dark mode, blog, and seamless animations.',
-    image: '/images/projects/portfolio.webp',
-    tags: ['Next.js', 'TypeScript', 'Tailwind CSS', 'ShadCN'],
-    github: 'https://github.com/idarshan181/portfolio',
-    demo: 'https://idarshan18.com',
-    featured: false,
+    id: 'tax-scout',
+    name: 'Tax Scout',
+    line: 'Ask about Canadian tax law and it answers from the documents it finds.',
+    stack: 'Python, FastAPI, Weaviate, an LLM, Docker',
+    image: { src: '/images/projects/Tax-Scout.webp', alt: 'The Tax Scout home page: “Simplifying Canadian Tax Law Search”', width: 3024, height: 1646 },
+    links: [{ label: 'Visit Tax Scout', href: 'https://cognitive-marketing-website.vercel.app/' }],
   },
   {
     id: 'linksnip',
-    title: 'LinkSnip - URL Shortener & Scalable Link Manager',
-    description:
-      'URL Shortener is a web-based application that simplifies link management by allowing users to shorten URLs, track analytics, and manage links efficiently, featuring user authentication and real-time performance insights.',
-    image: '/images/projects/LinkSnip-light.avif',
-    tags: ['Next.js', 'PostgreSQL', 'System Design', 'TypeScript', 'URL Shortener'],
-    github: 'https://github.com/idarshan181/SD-url-shortener',
-    demo: 'https://linksnip.me/', // If you have a live demo, add the link, otherwise keep empty
-    featured: true, // Set to true if you want it highlighted on the homepage
-  },
-
-  {
-    id: 'expense-tracker-mun',
-    title: 'Expense Tracker MUN',
-    description:
-      'A smart financial management application to track income, expenses, and spending habits with real-time insights and categorized analysis.',
-    image: '/images/projects/Expense-Tracker-MUN-light.webp',
-    tags: ['Next.js', 'TypeScript', 'PostgreSQL', 'Prisma', 'ShadCN', 'NextAuth'],
-    github: 'https://github.com/idarshan181/ExpenseTracker-MUN',
-    demo: 'https://expense-tracker-mun.vercel.app',
-    featured: true,
+    name: 'LinkSnip',
+    line: 'A link shortener with accounts and analytics.',
+    stack: 'Next.js, TypeScript, PostgreSQL',
+    image: { src: '/images/projects/LinkSnip-light.avif', alt: 'The LinkSnip home page, with a box to paste a long link', width: 3024, height: 1640 },
+    links: [{ label: 'Visit LinkSnip', href: 'https://linksnip.me/' }],
   },
   {
-    id: 'cognitive-search-backend',
-    title: 'Cognitive Search for Canadian Tax Law',
-    description:
-      'An AI-powered RAG (Retrieval-Augmented Generation) system that enables intelligent document retrieval and answering tax law-related queries using LLMs and Weaviate.',
-    image: '/images/projects/Tax-Scout.webp', // Replace with an actual hosted image
-    tags: ['LLM', 'Weaviate', 'FastAPI', 'Python', 'Docker', 'RAG', 'ML'],
-    // github: 'https://github.com/idarshan181/cognitive-search-backend', // Replace with actual repo if public
-    demo: 'https://cognitive-marketing-website.vercel.app/',
-    featured: false,
+    id: 'expense-tracker',
+    name: 'Expense Tracker',
+    line: 'Income, spending and budgets on one dashboard.',
+    stack: 'Next.js, TypeScript, PostgreSQL, Prisma, NextAuth',
+    image: { src: '/images/projects/Expense-Tracker-MUN-light.webp', alt: 'The Expense Tracker dashboard: income, spending, recent transactions and two charts', width: 3024, height: 1954 },
+    links: [
+      { label: 'Visit Expense Tracker', href: 'https://expense-tracker-mun.vercel.app' },
+      { label: 'Read the Expense Tracker code', href: 'https://github.com/idarshan181/ExpenseTracker-MUN' },
+    ],
   },
-
   {
-    id: 'faceblur-server',
-    title: 'FaceBlur & Secure Video Processing Server',
-    description:
-      'A FastAPI-based server for secure video processing, including automated face blurring, hand landmark detection, and private video uploads. Uses OpenCV, YOLO, and AI-based detection to ensure privacy and security.',
-    image: '/images/projects/cognitive-search-backend.webp',
-    tags: ['FastAPI', 'ML', 'OpenCV', 'YOLO', 'Python', 'Docker', 'Hand Tracking'],
-    github: 'https://github.com/idarshan181/faceblur-server-fastapi',
-    demo: '',
-    featured: true,
+    id: 'faceblur',
+    name: 'FaceBlur',
+    line: 'Upload a video and it blurs the faces.',
+    stack: 'Python, FastAPI, OpenCV, YOLO, Docker',
+    links: [{ label: 'Read the FaceBlur code', href: 'https://github.com/idarshan181/faceblur-server-fastapi' }],
   },
-
 ];

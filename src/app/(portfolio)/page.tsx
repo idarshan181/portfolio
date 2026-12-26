@@ -1,109 +1,49 @@
-/* eslint-disable react-dom/no-dangerously-set-innerhtml */
-import { SquareArrowOutUpRight } from 'lucide-react';
+import type { Metadata } from 'next';
+import Career from '@/components/home/Career';
+import Contact from '@/components/home/Contact';
+import DigitsHealth from '@/components/home/DigitsHealth';
+import Hero from '@/components/home/Hero';
+import Job from '@/components/home/Job';
+import Listening from '@/components/home/Listening';
+import Pipeline from '@/components/home/Pipeline';
+import Rack from '@/components/home/Rack';
+import Reach from '@/components/home/Reach';
+import SideProjects from '@/components/home/SideProjects';
+import Story from '@/components/home/Story';
+import JsonLd, { profilePage, website } from '@/lib/json-ld';
+import { shareImages } from '@/lib/share-image';
+import { profile } from '@/resources/profile';
 
-import Link from 'next/link';
+const title = `${profile.name}, ${profile.role}`;
+const description = `${profile.name} is ${profile.role} at ${profile.company} in ${profile.city}, ${profile.region}. ${profile.company} ${profile.companyMakes}.`;
 
-import Hero from '@/components/landing/Hero';
-import { ProjectsGrid } from '@/components/Project/ProjectGrid';
-import { Button } from '@/components/ui/button';
-import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { about, baseURL, home, person } from '@/resources';
-import { getBaseUrl } from '@/utils/Helpers';
-
-export async function generateMetadata() {
-  const title = home.title;
-  const description = home.description;
-  const ogImage = `${baseURL}/og?title=${encodeURIComponent(title)}`;
-
-  return {
-    title,
-    description,
-    openGraph: {
-      title,
-      description,
-      type: 'website',
-      url: `https://${baseURL}`,
-      images: [
-        {
-          url: ogImage,
-          alt: title,
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-      images: [ogImage],
-    },
-    metadataBase: new URL(`https://${baseURL}`),
-    alternates: {
-      canonical: `${getBaseUrl()}/current-path`,
-    },
-    verification: {
-      google: '2pu3aZP-s75gbnIcPzPHg69yQhWTlzppNcrGEcehsSg',
-    },
-  };
-}
-
-export default async function Index() {
-  return (
-    <div className="flex w-full flex-col items-center ">
-      {/* Metadata (Dynamic SEO with Hero Content) */}
-      <script
-        type="application/ld+json"
-        // biome-ignore lint/security/noDangerouslySetInnerHtml: <explanation>
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'Person',
-            'name': home.title,
-            'jobTitle': person.role,
-            'description': about.intro.description,
-            'url': 'https://idarshan18.com',
-            'image': '/images/avatar_main.webp',
-            'sameAs': [
-              'https://github.com/idarshan181',
-              'https://www.linkedin.com/in/idarshan18/',
-              'https://twitter.com/darshan18',
-            ],
-            'location': {
-              '@type': 'Place',
-              'name': person.location,
-            },
-            'knowsLanguage': person.languages,
-            'alumniOf': about.studies.institutions.map(edu => ({
-              '@type': 'EducationalOrganization',
-              'name': edu.name,
-            })),
-          }),
-        }}
-      />
-
-      {/* Hero Section */}
-      <Hero className="relative size-full bg-background " />
-
-      {/* Projects Section */}
-      <div className="mx-auto max-w-5xl ">
-        <Card className="mb-5">
-          <CardHeader className="flex flex-row w-full justify-between items-center">
-            <div className="space-y-1.5">
-              <CardTitle>Featured Projects</CardTitle>
-              <CardDescription>
-                Explore some of my best work, built using modern tools and technologies.
-              </CardDescription>
-            </div>
-            <Button asChild size="lg" className="w-1/2 md:w-auto cursor-pointer text-white">
-
-              <Link href="/projects">
-                <SquareArrowOutUpRight />
-                View Projects
-              </Link>
-            </Button>
-          </CardHeader>
-        </Card>
-        <ProjectsGrid featuredOnly />
-      </div>
-    </div>
-  );
+export const metadata: Metadata = {
+  title: { absolute: title },
+  description,
+  alternates: { canonical: '/' },
+  openGraph: { title, description, type: 'website', url: '/', siteName: profile.name, images: shareImages },
+  verification: { google: '2pu3aZP-s75gbnIcPzPHg69yQhWTlzppNcrGEcehsSg' },
 };
+
+// Shorter than the Spotify cache, so an empty one recovers within about a minute.
+export const revalidate = 60;
+
+export default function HomePage() {
+  return (
+    <>
+      <JsonLd graph={[website, profilePage('/')]} />
+      <Rack>
+        <Hero />
+        <Career />
+      </Rack>
+      <Job />
+      <Story />
+      <Reach />
+      <Pipeline />
+      <DigitsHealth />
+      <SideProjects />
+      <Listening />
+      <Contact />
+    </>
+  );
+}

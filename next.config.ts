@@ -1,17 +1,6 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  webpack: (config) => {
-    config.resolve.alias.canvas = false;
-    return config;
-  },
-  experimental: {
-    turbo: {
-      resolveAlias: {
-        canvas: './src/app/empty-module.ts',
-      },
-    },
-  },
   images: {
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [
@@ -43,10 +32,6 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: 'i.scdn.co',
       },
-      {
-        protocol: 'https',
-        hostname: 'api.microlink.io',
-      },
     ],
     localPatterns: [
       {
@@ -55,48 +40,18 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  async headers() {
+  async redirects() {
     return [
-      {
-        source: '/_next/static/:path*',
-        headers: [
-          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
-        ],
-      },
-      {
-        source: '/:path*',
-        headers: [
-          {
-            key: 'Cache-Control',
-            value: 'public, max-age=3600, must-revalidate',
-          },
-        ],
-      },
-      {
-        source: '/api/:path*',
-        headers: [
-          { key: 'Cache-Control', value: 'no-store' },
-        ],
-      },
-      {
-        source: '/sitemap.xml',
-        headers: [
-          {
-            key: 'Cache-Control',
-            value: 'public, max-age=86400, must-revalidate',
-          },
-        ],
-      },
-      {
-        source: '/robots.txt',
-        headers: [
-          {
-            key: 'Cache-Control',
-            value: 'public, max-age=86400, must-revalidate',
-          },
-        ],
-      },
+      { source: '/projects', destination: '/work', permanent: true },
+      { source: '/work/applied-ai', destination: '/work/digits-health', permanent: true },
+      { source: '/resume', destination: '/about', permanent: true },
+      { source: '/now', destination: '/#listening', permanent: true },
+      { source: '/dashboard', destination: '/#listening', permanent: true },
     ];
+  },
+  // Next.js sets good cache rules for pages, hashed files and images. A rule for every path here would replace them.
+  async headers() {
+    return [{ source: '/api/:path*', headers: [{ key: 'Cache-Control', value: 'no-store' }] }];
   },
 };
 export default nextConfig;
